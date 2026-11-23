@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>НОРДДОМ — Строительство современных домов под ключ</title>
+  <meta name="description" content="Строительство современных загородных домов под ключ из газобетона, клеёного бруса и по технологии Барнхаус. Фиксированная смета, гарантия 10 лет, ипотека от 6%." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="На главную">
+        <span class="logo-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20h14V9.5" />
+            <path d="M9.5 20v-6h5v6" />
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-name" data-bind="brandName">НОРДДОМ</span>
+          <span class="logo-sub" data-bind="brandSubtitle">Архитектурное строительство</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#projects">Проекты</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#standards">Технологии</a>
+        <a href="#steps">Этапы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+78462194870" class="header-phone" data-bind-href="phone">
+          <strong data-bind="phoneDisplay">+7 (846) 219-48-70</strong>
+          <span data-bind="workHours">Пн–Сб: 09:00 – 19:00</span>
+        </a>
+        <button class="btn btn-primary btn-sm" data-open-callback="Консультация из шапки сайта">Заказать звонок</button>
+        <button class="burger" id="burgerBtn" aria-label="Открыть меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-panel">
+      <div>
+        <div class="mobile-menu-head">
+          <strong data-bind="brandName">НОРДДОМ</strong>
+          <button class="modal-close" style="position:static" id="closeMobileMenu" aria-label="Закрыть меню">&times;</button>
+        </div>
+        <nav class="mobile-nav">
+          <a href="#projects">Проекты домов</a>
+          <a href="#calculator">Калькулятор стоимости</a>
+          <a href="#standards">Стандарты стройки</a>
+          <a href="#steps">Этапы работы</a>
+          <a href="#reviews">Отзывы клиентов</a>
+          <a href="#faq">Частые вопросы</a>
+        </nav>
+      </div>
+      <div>
+        <p style="margin:0 0 6px;font-size:0.85rem;color:var(--ink-muted);" data-bind="city">Самара и Самарская область</p>
+        <a href="tel:+78462194870" data-bind-href="phone" style="display:block;font-size:1.15rem;font-weight:800;margin-bottom:16px;" data-bind="phoneDisplay">+7 (846) 219-48-70</a>
+        <button class="btn btn-primary btn-block" data-open-callback="Заявка из мобильного меню">Рассчитать смету</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <img src="assets/hero-house.jpg" alt="Современный загородный дом под ключ в сосновом лесу" />
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="hero-dot"></span>
+          <span>Работаем через эскроу · Семейная ипотека от 6% · <span data-bind="city">Самара и область</span></span>
+        </div>
+        <h1>Строим современные дома под ключ с фиксированной сметой</h1>
+        <p class="hero-lead">
+          Полный цикл от геологии участка и архитектурного проекта до чистовой отделки за 4–6 месяцев. Гарантия 10 лет по договору и онлайн-камера на стройплощадке.
+        </p>
+        <div class="hero-cta">
+          <a href="#calculator" class="btn btn-primary">
+            <span>Рассчитать стоимость дома</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#projects" class="btn btn-outline-light">Смотреть каталог проектов</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>124 дома</strong>
+          <span>построено и сдано за 8 лет работы</span>
+        </div>
+        <div class="hero-stat">
+          <strong>10 лет</strong>
+          <span>официальной гарантии на конструктив</span>
+        </div>
+        <div class="hero-stat">
+          <strong>0 ₽ доплат</strong>
+          <span>цена фиксируется в договоре до рубля</span>
+        </div>
+        <div class="hero-stat">
+          <strong>4–6 мес.</strong>
+          <span>средний срок строительства под ключ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS CATALOG ==================== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label">Каталог проектов</span>
+          <h2 class="section-title">Проверенные проекты, которые мы строим под ключ</h2>
+          <p class="section-desc">Любой проект бесплатно адаптируем под ваш участок, стороны света и состав семьи.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Фильтр проектов">
+          <button class="filter-btn active" data-filter="all">Все проекты</button>
+          <button class="filter-btn" data-filter="single">Одноэтажные</button>
+          <button class="filter-btn" data-filter="double">Двухэтажные</button>
+          <button class="filter-btn" data-filter="gasblock">Газобетон</button>
+          <button class="filter-btn" data-filter="barn">Барнхаус и брус</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Рендерится динамически из config.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE CALCULATOR ==================== -->
+  <section class="section section-alt" id="calculator">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label">Онлайн-калькулятор</span>
+          <h2 class="section-title">Рассчитайте ориентировочную стоимость вашего дома за 1 минуту</h2>
+          <p class="section-desc">Выберите параметры ниже — система сразу покажет бюджет строительства, срок и платёж по семейной ипотеке 6%.</p>
+        </div>
+      </div>
+
+      <div class="calc-layout reveal">
+        <div class="calc-card">
+          <!-- Площадь -->
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <label for="areaSlider" class="calc-label">1. Общая площадь дома</label>
+              <span class="calc-area-val"><span id="areaValue">140</span> м²</span>
+            </div>
+            <input type="range" id="areaSlider" class="range-slider" min="80" max="300" step="5" value="140" />
+            <div class="range-marks">
+              <span>80 м²</span>
+              <span>140 м²</span>
+              <span>220 м²</span>
+              <span>300 м²</span>
+            </div>
+          </div>
+
+          <!-- Материал стен -->
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <span class="calc-label">2. Технология и материал стен</span>
+            </div>
+            <div class="option-grid" id="materialOptions"></div>
+          </div>
+
+          <!-- Этажность -->
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <span class="calc-label">3. Этажность</span>
+            </div>
+            <div class="option-grid option-grid-3" id="floorOptions"></div>
+          </div>
+
+          <!-- Комплектация -->
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <span class="calc-label">4. Комплектация строительства</span>
+            </div>
+            <div class="option-grid option-grid-3" id="packageOptions"></div>
+          </div>
+
+          <!-- Доп. опции -->
+          <div class="calc-group">
+            <div class="calc-label-row">
+              <span class="calc-label">5. Дополнительные опции (по желанию)</span>
+            </div>
+            <div class="extras-grid" id="extraOptions"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Result Card -->
+        <aside class="calc-summary">
+          <span class="calc-summary-tag">Предварительный расчёт</span>
+          <div class="calc-total-price" id="calcTotal">8 120 000 ₽</div>
+          <div class="calc-price-sqm" id="calcPerSqm">≈ 58 000 ₽ за м²</div>
+
+          <div class="calc-metrics">
+            <div class="calc-metric">
+              <span>Срок строительства</span>
+              <strong id="calcDuration">~5 месяцев</strong>
+            </div>
+            <div class="calc-metric">
+              <span>Ипотека 6% (20 лет)</span>
+              <strong id="calcMortgage">от 46 500 ₽/мес</strong>
+            </div>
+          </div>
+
+          <ul class="calc-config-list" id="calcConfigSummary"></ul>
+
+          <form class="lead-form" data-source="Калькулятор стоимости">
+            <div class="field">
+              <input type="text" name="name" class="input input-dark" placeholder="Ваше имя" required />
+            </div>
+            <div class="field">
+              <input type="tel" name="phone" class="input input-dark js-phone" placeholder="+7 (___) ___-__-__" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Получить подробную смету в PDF</button>
+            <p class="form-note">Пришлём смету с разбивкой по материалам и этапам в WhatsApp или Telegram за 15 минут. Без навязчивых звонков.</p>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ENGINEERING STANDARDS ==================== -->
+  <section class="section section-dark" id="standards">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label">Инженерные стандарты</span>
+          <h2 class="section-title">На чём мы никогда не экономим при строительстве</h2>
+          <p class="section-desc">Каждый этап принимает штатный инженер технадзора с фотофиксацией скрытых работ.</p>
+        </div>
+      </div>
+
+      <div class="standards-grid reveal">
+        <article class="standard-card">
+          <div class="standard-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M6 14V8l6-5 6 5v6"/></svg>
+          </div>
+          <h3>Геология и УШП / плита</h3>
+          <p>Перед расчётом фундамента делаем геологическое бурение грунта. Используем сертифицированный бетон М350 и арматуру А500С.</p>
+        </article>
+
+        <article class="standard-card">
+          <div class="standard-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Фиксированная смета</h3>
+          <p>Закупаем ключевые материалы сразу после подписания договора. Никаких внезапных доплат за «выросший бетон или металл».</p>
+        </article>
+
+        <article class="standard-card">
+          <div class="standard-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <h3>Камера 24/7 и отчёты</h3>
+          <p>Устанавливаем камеру на участке и ведём закрытый Telegram-чат объекта: вы видите стройку в реальном времени с телефона.</p>
+        </article>
+
+        <article class="standard-card">
+          <div class="standard-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Эскроу и ипотека 6%</h3>
+          <p>Аккредитованы в Сбере, ВТБ, Альфа-Банке и ДОМ.РФ. Ваши деньги защищены на эскроу-счёте до полной сдачи дома.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STEPS TIMELINE ==================== -->
+  <section class="section" id="steps">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label">Прозрачный процесс</span>
+          <h2 class="section-title">6 понятных этапов от идеи до переезда в свой дом</h2>
+        </div>
+      </div>
+
+      <div class="steps-grid reveal">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <h3>Выезд на участок и посадка дома</h3>
+          <p>Инженер оценивает грунты, перепад высот, подъездные пути и ориентирует дом по солнцу.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <h3>Архитектурный проект и смета</h3>
+          <p>Согласуем планировку, 3D-фасады и детальную смету с указанием всех материалов и марок.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <h3>Договор и одобрение ипотеки</h3>
+          <p>Наш ипотечный брокер бесплатно помогает одобрить семейную или IT-ипотеку. Фиксируем сроки и цену.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">04</span>
+          <h3>Фундамент, коробка и кровля</h3>
+          <p>Возводим тёплый контур с контролем геометрии, узлов примыкания и проверкой тепловизором.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">05</span>
+          <h3>Инженерные сети и фасад</h3>
+          <p>Монтируем котельную, тёплые полы, электрику, вентиляцию и выполняем чистовую отделку фасада.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">06</span>
+          <h3>Приёмка, ключи и гарантия</h3>
+          <p>Убираем строительный мусор, передаём исполнительную документацию, ключи и паспорт гарантии 10 лет.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REVIEWS ==================== -->
+  <section class="section section-alt" id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label">Отзывы владельцев</span>
+          <h2 class="section-title">Семьи, которые уже живут в наших домах</h2>
+          <p class="section-desc">Организуем экскурсию на 2–3 строящихся и готовых объекта в выходные — посмотрите качество вживую.</p>
+        </div>
+        <button class="btn btn-outline-dark" data-open-callback="Запись на экскурсию по объектам">Записаться на экскурсию</button>
+      </div>
+
+      <div class="reviews-grid reveal">
+        <article class="review-card">
+          <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review-text">«Строили Норд 118 через семейную ипотеку с эскроу. Больше всего боялись скрытых доплат, но финальная сумма совпала со сметой до копейки. Заехали через 5 месяцев, за зиму на отопление уходило всего 4–5 тыс. руб. в месяц.»</p>
+          <div class="review-author">
+            <strong>Алексей и Марина К.</strong>
+            <span>Проект Норд 118 · КП «Сосновый берег»</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review-text">«Очень понравился формат с Telegram-чатом и камерой на участке. Прораб каждый вторник и пятницу присылал видеоотчёт, а все скрытые работы по армированию плиты мы принимали вместе с технадзором.»</p>
+          <div class="review-author">
+            <strong>Дмитрий Соколов</strong>
+            <span>Проект Кроно 196 · Газобетон + клинкер</span>
+          </div>
+        </article>
+
+        <article class="review-card">
+          <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+          <p class="review-text">«Мечтали о современном Барнхаусе с панорамными окнами. Ребята за 3.5 месяца собрали дом полностью под предчистовую, помогли подключить газ и скважину. Дом выглядит как с обложки журнала!»</p>
+          <div class="review-author">
+            <strong>Елена и Игорь В.</strong>
+            <span>Проект Берген 148 · Барнхаус 148 м²</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ==================== -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-label">Ответы на вопросы</span>
+          <h2 class="section-title">Что чаще всего спрашивают перед стартом стройки</h2>
+        </div>
+      </div>
+
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item open">
+          <button class="faq-question" aria-expanded="true">
+            <span>Можно ли построить дом в ипотеку и без своего участка?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" style="max-height: 220px;">
+            <div class="faq-answer-inner">
+              Да, мы помогаем оформить единую семейную или льготную ипотеку сразу на покупку земельного участка и строительство дома. Вся сделка проходит безопасно через эскроу-счёт банка.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Может ли цена вырасти во время строительства?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Нет. После утверждения проекта мы фиксируем окончательную стоимость в договоре. Цена меняется только в одном случае — если вы сами решите добавить дополнительные работы или изменить материалы по ходу стройки.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Вы строите по индивидуальному проекту или только по каталогу?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              Мы строим как по готовым проверенным проектам (с бесплатной корректировкой планировки), так и разрабатываем полностью индивидуальный проект с нуля. При заключении договора подряда стоимость проектирования идёт в зачёт строительства.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Как происходит оплата строительства?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              При строительстве за собственные средства оплата разбивается на 5–6 прозрачных этапов по факту выполненных работ и подписания акта приёмки. При ипотеке через эскроу деньги лежат в банке и перечисляются подрядчику только после сдачи готового дома.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL CTA ==================== -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div>
+          <span class="section-label" style="color:#E29778;">Бесплатный выезд инженера</span>
+          <h2>Хотите узнать точную смету под ваш участок?</h2>
+          <p>Оставьте заявку — архитектор проведёт консультацию, проверит участок на ограничения и подготовит 2 варианта сметы с графиком платежей.</p>
+          <div class="cta-perks">
+            <span>✓ Каталог 30+ планировок в PDF</span>
+            <span>✓ Подбор ипотечной программы</span>
+            <span>✓ Экскурсия на текущие стройки</span>
+          </div>
+        </div>
+
+        <form class="lead-form" data-source="Финальная форма CTA">
+          <div class="field">
+            <input type="text" name="name" class="input input-dark" placeholder="Как к вам обращаться?" required />
+          </div>
+          <div class="field">
+            <input type="tel" name="phone" class="input input-dark js-phone" placeholder="+7 (___) ___-__-__" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Получить консультацию и каталог</button>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom:14px;">
+            <span class="logo-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+            </span>
+            <span class="logo-text">
+              <span class="logo-name" data-bind="brandName">НОРДДОМ</span>
+              <span class="logo-sub" data-bind="brandSubtitle">Архитектурное строительство</span>
+            </span>
+          </div>
+          <p style="margin:0;font-size:0.88rem;line-height:1.6;">
+            Проектирование и строительство современных энергоэффективных загородных домов под ключ с гарантией 10 лет.
+          </p>
+        </div>
+
+        <div>
+          <h4>Навигация</h4>
+          <ul class="footer-links">
+            <li><a href="#projects">Проекты домов</a></li>
+            <li><a href="#calculator">Калькулятор стоимости</a></li>
+            <li><a href="#standards">Технологии и гарантии</a></li>
+            <li><a href="#steps">Этапы строительства</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Технологии</h4>
+          <ul class="footer-links">
+            <li><a href="#projects">Дома из газобетона</a></li>
+            <li><a href="#projects">Современный Барнхаус</a></li>
+            <li><a href="#projects">Дома из клеёного бруса</a></li>
+            <li><a href="#calculator">Строительство в ипотеку 6%</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Контакты</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+78462194870" data-bind-href="phone" style="color:#fff;font-weight:700;font-size:1.05rem;" data-bind="phoneDisplay">+7 (846) 219-48-70</a></li>
+            <li data-bind="address">г. Самара, ул. Ново-Садовая, 106, офис 412</li>
+            <li data-bind="workHours">Пн–Сб: 09:00 – 19:00</li>
+            <li><a href="mailto:hello@norddom-demo.ru" data-bind-href="email" data-bind="email">hello@norddom-demo.ru</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> <span data-bind="brandName">НОРДДОМ</span>. Все права защищены.</span>
+        <span>Демо-сайт для портфолио · Адаптация под любой регион и бренд</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING MESSENGERS ==================== -->
+  <div class="floating-dock" aria-label="Быстрая связь в мессенджерах">
+    <a href="#" class="float-btn float-tg" data-bind-href="telegram" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Написать в Telegram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+    </a>
+    <a href="#" class="float-btn float-wa" data-bind-href="whatsapp" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L0 24l6.32-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+    </a>
+  </div>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+      <button class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+      <div id="projectModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CALLBACK MODAL ==================== -->
+  <div class="modal-backdrop" id="callbackModal" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="callbackModalTitle">
+      <button class="modal-close" data-close-modal aria-label="Закрыть">&times;</button>
+      <span class="section-label">Обратная связь</span>
+      <h3 id="callbackModalTitle" style="margin:0 0 8px;font-size:1.55rem;font-weight:800;">Заказать расчёт сметы</h3>
+      <p style="margin:0 0 22px;color:var(--ink-muted);font-size:0.93rem;">Оставьте номер телефона — инженер перезвонит в удобное время или отправит расчёт в мессенджер.</p>
+
+      <form class="lead-form" id="callbackForm" data-source="Модальное окно обратного звонка">
+        <div class="field">
+          <input type="text" name="name" class="input" placeholder="Ваше имя" required />
+        </div>
+        <div class="field">
+          <input type="tel" name="phone" class="input js-phone" placeholder="+7 (___) ___-__-__" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+        <p class="form-note" style="color:var(--ink-muted);">Мы не передаём номера третьим лицам и не делаем спам-рассылок.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">Заявка принята! Скоро свяжемся с вами.</span>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
