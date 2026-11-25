@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио — сайты для малого бизнеса | Примеры работ</title>
+<meta name="description" content="Примеры сайтов для малого бизнеса: ремонт квартир, салон красоты. Лендинги под ключ от 7 000 ₽.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:#0f1117;color:#e8eaf0;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 40px;text-align:center}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:2px;text-transform:uppercase;
+  color:#8b93a7;border:1px solid #262b38;padding:7px 14px;border-radius:999px;margin-bottom:22px}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.1;letter-spacing:-1.2px;font-weight:800}
+h1 span{background:linear-gradient(90deg,#5eead4,#818cf8);-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.sub{color:#9aa3b5;font-size:17px;max-width:620px;margin:18px auto 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;padding:20px 0 40px}
+.work{background:#161a24;border:1px solid #232936;border-radius:20px;overflow:hidden;
+  transition:.25s ease;display:flex;flex-direction:column}
+.work:hover{transform:translateY(-4px);border-color:#3b4356;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.work-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#1d222e}
+.work-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.work:hover .work-img img{transform:scale(1.05)}
+.work-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#5eead4;font-weight:700}
+.work h3{font-size:21px;letter-spacing:-.3px}
+.work p{font-size:14.5px;color:#9aa3b5;flex:1}
+.feats{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 8px}
+.feats span{font-size:12px;background:#1f2532;color:#b6bfd0;padding:5px 10px;border-radius:7px}
+.open{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px;color:#818cf8}
+.open:hover{color:#a5b4fc}
+.pkg{background:#161a24;border:1px solid #232936;border-radius:20px;padding:34px;margin:20px 0 60px}
+.pkg h2{font-size:26px;margin-bottom:6px}
+.pkg .muted{color:#9aa3b5;font-size:15px;margin-bottom:24px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.plan{background:#1b2029;border:1px solid #262c3a;border-radius:14px;padding:22px}
+.plan.hi{border-color:#6366f1;background:#1a1d31}
+.plan h3{font-size:16px;margin-bottom:4px}
+.price{font-size:26px;font-weight:800;margin:8px 0 12px}
+.price small{font-size:13px;font-weight:500;color:#8b93a7}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:7px;font-size:14px;color:#9aa3b5}
+.plan li::before{content:"✓ ";color:#5eead4;font-weight:800}
+footer{border-top:1px solid #1e2431;padding:30px 0;text-align:center;color:#6b7484;font-size:14px}
+footer a{color:#818cf8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Портфолио · демо-работы</div>
+    <h1>Сайты, которые<br><span>приводят заявки</span></h1>
+    <p class="sub">Готовые примеры лендингов для малого бизнеса. Каждый сайт адаптивный, с формой заявки и честными ценами — можно открыть с телефона прямо сейчас.</p>
+  </header>
+
+  <div class="grid">
+    <article class="work">
+      <div class="work-img"><img src="demo/images/hero.jpg" alt="Сайт ремонтной компании"></div>
+      <div class="work-body">
+        <div class="tag">Ремонт квартир</div>
+        <h3>КлючРемонт</h3>
+        <p>Лендинг для ремонтной компании в Самаре: калькулятор стоимости, пакеты цен, кейсы, этапы работ, форма заявки.</p>
+        <div class="feats"><span>Калькулятор</span><span>Кейсы</span><span>Форма заявки</span></div>
+        <a class="open" href="demo/index.html">Открыть сайт →</a>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-img"><img src="demo-salon/images/hero.jpg" alt="Сайт салона красоты"></div>
+      <div class="work-body">
+        <div class="tag">Салон красоты</div>
+        <h3>LUNA Beauty</h3>
+        <p>Сайт салона красоты с онлайн-записью: услуги и цены, выбор мастера, галерея работ, отзывы, контакты.</p>
+        <div class="feats"><span>Онлайн-запись</span><span>Прайс</span><span>Галерея</span></div>
+        <a class="open" href="demo-salon/index.html">Открыть сайт →</a>
+      </div>
+    </article>
+  </div>
+
+  <section class="pkg">
+    <h2>Сколько стоит такой сайт</h2>
+    <p class="muted">Цены для клиентов. Срок — от 2 дней. Оплата 30% предоплата.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Визитка</h3>
+        <div class="price">5 000 ₽</div>
+        <ul><li>1 страница</li><li>Услуги и цены</li><li>Кнопки WhatsApp</li><li>Срок 2–3 дня</li></ul>
+      </div>
+      <div class="plan hi">
+        <h3>Лендинг с заявками</h3>
+        <div class="price">7 000 ₽</div>
+        <ul><li>Дизайн под ваш бизнес</li><li>Форма заявки</li><li>Калькулятор или запись</li><li>Отзывы и кейсы</li><li>Срок 3–4 дня</li></ul>
+      </div>
+      <div class="plan">
+        <h3>Сайт-визитка</h3>
+        <div class="price">15 000 ₽ <small>от</small></div>
+        <ul><li>5–6 страниц</li><li>Каталог услуг</li><li>Базовая SEO-настройка</li><li>Срок 5–7 дней</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Демо-сайты для портфолио · <a href="demo/index.html">КлючРемонт</a> · <a href="demo-salon/index.html">LUNA Beauty</a>
+  </footer>
+</div>
+</body>
+</html>
