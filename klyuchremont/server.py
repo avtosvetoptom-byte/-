@@ -10,7 +10,7 @@ DB = DATA / 'leads.sqlite3'
 ADMIN = os.environ.get('KR_ADMIN_TOKEN', '')
 SALT = os.environ.get('KR_RATE_SALT', secrets.token_hex(32)).encode()
 LIMITS = {}
-RATES = {'cosmetic': 12000, 'capital': 18000, 'designer': 25000}
+RATES = {'cosmetic': 4500, 'capital': 9000, 'designer': 15000}
 def connect():
     c = sqlite3.connect(DB)
     c.row_factory = sqlite3.Row

@@ -29,7 +29,7 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(self.req('/api/leads',{'name':'x'})[0],400)
         data={'name':'Тестовый клиент','phone':'+7 999 123-45-67','message':'<script>alert(1)</script>','area':54,'package':'capital','design':True,'consent':True}
         code,body=self.req('/api/leads',data); self.assertEqual(code,201)
-        result=json.loads(body); self.assertEqual(result['estimate'],1053000)
+        result=json.loads(body); self.assertEqual(result['estimate'],567000)
         code,body=self.req('/api/leads',token='test-only-token');self.assertEqual(code,200)
         lead=json.loads(body)['leads'][0]; self.assertEqual(lead['id'],result['id'])
         self.assertEqual(self.req('/api/status',{'id':lead['id'],'status':'done'},'test-only-token')[0],200)

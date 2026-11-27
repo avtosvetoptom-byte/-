@@ -1,5 +1,5 @@
 'use strict';
-const $=s=>document.querySelector(s), rates={cosmetic:12000,capital:18000,designer:25000}, names={cosmetic:'Косметический',capital:'Капитальный',designer:'Дизайнерский'};
+const $=s=>document.querySelector(s), rates={cosmetic:4500,capital:9000,designer:15000}, names={cosmetic:'Косметический',capital:'Капитальный',designer:'Дизайнерский'};
 const area=$('#area'),range=$('#range'),pack=$('#package'),design=$('#design');
 const fmt=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
 function values(){return {area:Math.max(10,Math.min(300,Math.round(Number(area.value)||54))),package:pack.value,design:design.checked};}
