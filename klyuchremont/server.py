@@ -17,6 +17,7 @@ def connect():
     return c
 with connect() as c:
     c.execute('CREATE TABLE IF NOT EXISTS leads (id TEXT PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP, name TEXT, phone TEXT, message TEXT, area INTEGER, package TEXT, design INTEGER, estimate INTEGER, status TEXT DEFAULT "new", consent TEXT)')
+    c.execute('CREATE TABLE IF NOT EXISTS notifications (lead_id TEXT PRIMARY KEY, attempts INTEGER DEFAULT 0, next_try REAL DEFAULT 0, sent_at TEXT, last_error TEXT)')
 try: os.chmod(DB, 0o600)
 except OSError: pass
 class Handler(SimpleHTTPRequestHandler):
@@ -75,6 +76,7 @@ class Handler(SimpleHTTPRequestHandler):
         design = d.get('design') is True; estimate = area*(RATES[package]+(1500 if design else 0)); ident = secrets.token_hex(6)
         with connect() as c:
             c.execute('INSERT INTO leads (id,name,phone,message,area,package,design,estimate,consent) VALUES (?,?,?,?,?,?,?,?,?)',(ident,name,phone,message,area,package,int(design),estimate,'privacy-v1'))
+            c.execute('INSERT INTO notifications (lead_id) VALUES (?)', (ident,))
         LIMITS[key] = recent+[now]
         self.reply(201, {'id':ident,'estimate':estimate})
     def log_message(self, fmt, *args):
