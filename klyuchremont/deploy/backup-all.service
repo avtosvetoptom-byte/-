@@ -1,0 +1,10 @@
+[Unit]
+Description=Резервная копия всех сайтов на сервере
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Нужен root: читает базы всех сайтов и их unit-файлы.
+ExecStart=/usr/bin/python3 /srv/klyuchremont/klyuchremont/deploy/backup_all.py
+Nice=10
+IOSchedulingClass=idle

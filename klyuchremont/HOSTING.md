@@ -239,11 +239,22 @@ sudo systemctl start klyuchremont
 ## 9. Обновление сайта после правок
 
 ```bash
-cd /tmp/kr-src && sudo git pull
-sudo bash klyuchremont/deploy/install.sh     # DOMAIN можно не указывать при повторном запуске
+cd /root && wget -O kr.tar.gz "https://codeload.github.com/avtosvetoptom-byte/-/tar.gz/refs/heads/main"
+rm -rf /root/kr-src && mkdir -p /root/kr-src
+tar xzf kr.tar.gz -C /root/kr-src --strip-components=1
+cd /root/kr-src && sudo bash klyuchremont/deploy/install.sh   # DOMAIN можно не указывать
 ```
 
-Скрипт идемпотентен: код обновляется, **база заявок и токен не трогаются**.
+Скрипт идемпотентен: код обновляется, **база заявок и токен не трогаются**,
+порт и время бэкапа берутся из уже установленного конфига. Уже работающие
+сайты при этом не затрагиваются — перезапускается только тот сервис,
+для которого запущен скрипт.
+
+Посмотреть все сайты на сервере:
+
+```bash
+sudo bash /srv/klyuchremont/klyuchremont/deploy/install.sh --list
+```
 
 Либо только перезапуск, если менялся один файл:
 

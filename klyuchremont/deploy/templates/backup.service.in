@@ -1,0 +1,12 @@
+[Unit]
+Description=__SITE_TITLE__: резервная копия базы заявок
+After=__SERVICE__.service
+
+[Service]
+Type=oneshot
+User=klyuchremont
+Group=klyuchremont
+Environment=KR_DATA_DIR=__DATA_DIR__
+Environment=KR_BACKUP_DIR=__BACKUP_DIR__
+Environment=KR_BACKUP_KEEP_DAYS=__KEEP_DAYS__
+ExecStart=/usr/bin/python3 __APP_DIR__/klyuchremont/deploy/backup.py

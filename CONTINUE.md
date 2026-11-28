@@ -158,7 +158,7 @@ journalctl -u klyuchremont -n 50
 - `preflight.sh` — проверка домена, DNS, портов, окружения, интернета.
 - `smoke.sh` — 11 проверок живого сайта.
 - `klyuchremont.service` + `nginx-klyuchremont.conf` + `backup.py` + backup.timer/service.
-- `klyuchremont/MULTISITE.md` — как поставить второй/третий сайт на тот же VPS: замер ресурсов, таблица «сколько влезет в 1 ГБ RAM», изоляция путей/портов/сервисов, вариант «статикой без Python», подводные камни, что дешевле — второй сайт тут или новый сервер. **Ограничение:** `install.sh` пока не принимает `PORT`/`SERVICE` — для второго Python-сайта нужна доработка (5 минут).
+- `klyuchremont/MULTISITE.md` — несколько сайтов на одном VPS. **`install.sh` теперь многосайтовый** (2026-11-28): принимает `SERVICE`, `PORT`, `APP_DIR`, `DATA_DIR`, `ENV_FILE`, `BACKUP_DIR`, `BACKUP_TIME`. Порт подбирается сам (8001→8002→…), время бэкапа сдвигается на 5 мин на каждый сайт, конфликт портов перехватывается с указанием виновника. `--list` показывает все сайты, порты, память, диск, сертификаты. Новые файлы: `deploy/templates/*.in` (unit и nginx из шаблонов), `deploy/backup_all.py` + `backup-all.{service,timer}` (бэкап всех сайтов разом), `deploy/test_install.sh` (автотест на 20 проверок, проходит без root и без systemd). Старые хардкод-файлы (`klyuchremont.service`, `nginx-klyuchremont.conf`, `*-backup.*`) удалены — генерируются из шаблонов.
 - Инструкция: `klyuchremont/HOSTING.md` (включая разбор панели Timeweb, «Облако 5 ГГц» vs «Облачные серверы», критерии выбора провайдера).
 
 ### 4. Хостинг — развёрнуто

@@ -73,9 +73,15 @@ node --check klyuchremont/static/admin.js
 Полная пошаговая инструкция — `HOSTING.md`. Комплект деплоя в `deploy/`:
 
 - `install.sh` — установка на чистый Ubuntu 22.04/24.04 одной командой: пакеты, системный пользователь, `/etc/klyuchremont/env` со случайным токеном, systemd, nginx, HTTPS Let's Encrypt, файрвол. Идемпотентен: повторный запуск обновляет код, не трогая базу и токен.
-- `klyuchremont.service` — сервис с `Restart=always`, `KR_HOST=127.0.0.1`, секретами из `EnvironmentFile` и ограничениями (`ProtectSystem=strict`, `NoNewPrivileges`, `CapabilityBoundingSet=` пустой, `SystemCallFilter=@system-service`).
-- `nginx-klyuchremont.conf` — HTTPS, HTTP→HTTPS, `www`→без `www`, gzip, статика напрямую из nginx, `X-Real-IP`/`X-Forwarded-*`, HSTS.
-- `klyuchremont-backup.service|timer` + `backup.py` — ежедневный бэкап в 03:30 через SQLite `.backup`, проверка `integrity_check`, хранение 30 дней, права 700/600.
+- `templates/` — шаблоны `app.service.in`, `backup.service.in`, `backup.timer.in`, `nginx.conf.in`. Из них генерируются unit-файлы и конфиг nginx для любого сайта; значения подставляет `install.sh`.
+- Сгенерированный сервис — `Restart=always`, `KR_HOST=127.0.0.1`, секреты из `EnvironmentFile` и ограничения (`ProtectSystem=strict`, `NoNewPrivileges`, `CapabilityBoundingSet=` пустой, `SystemCallFilter=@system-service`).
+- Сгенерированный конфиг nginx — HTTPS, HTTP→HTTPS, `www`→без `www`, gzip, статика напрямую из nginx, `X-Real-IP`/`X-Forwarded-*`, HSTS, HTTP/2 по версии nginx.
+- `backup.py` + таймер — ежедневный бэкап через SQLite `.backup`, проверка `integrity_check`, хранение 30 дней, права 700/600. Каждому сайту своя минута.
+- `backup_all.py` + `backup-all.{service,timer}` — один бэкап на все сайты сервера, находит их по systemd-сервисам.
+- `--list` в `install.sh` — таблица всех сайтов на сервере: домен, порт, каталог, статус, свободные порты, память, диск.
+
+### Несколько сайтов на одном сервере
+`install.sh` поддерживает параметры `SERVICE`, `PORT`, `APP_DIR`, `DATA_DIR`, `ENV_FILE`, `BACKUP_DIR`, `BACKUP_TIME` — каждый сайт полностью изолирован (свои порт, сервис, база, секреты, логи, таймер бэкапа). Порт подбирается автоматически, время бэкапа — тоже. Подробно: `MULTISITE.md`.
 - `/healthz` — проверка живости (сервис + база), отдаёт `ok` или `503 db_unavailable`.
 
 ### Изменения в сервере под работу за прокси

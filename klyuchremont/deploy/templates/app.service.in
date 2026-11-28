@@ -1,6 +1,6 @@
 [Unit]
-Description=КлючРемонт — сайт ремонта квартир (Python + SQLite)
-Documentation=file:///srv/klyuchremont/README.md
+Description=__SITE_TITLE__ — сайт (Python + SQLite)
+Documentation=file://__APP_DIR__/README.md
 After=network-online.target
 Wants=network-online.target
 
@@ -8,14 +8,15 @@ Wants=network-online.target
 Type=simple
 User=klyuchremont
 Group=klyuchremont
-WorkingDirectory=/srv/klyuchremont
+WorkingDirectory=__APP_DIR__
 # Секреты лежат в отдельном файле, доступном только пользователю сервиса.
-EnvironmentFile=/etc/klyuchremont/env
+EnvironmentFile=__ENV_FILE__
 Environment=PYTHONUNBUFFERED=1
 Environment=KR_HOST=127.0.0.1
-Environment=PORT=8001
-Environment=KR_DATA_DIR=/var/lib/klyuchremont
-ExecStart=/usr/bin/python3 /srv/klyuchremont/klyuchremont/server.py
+Environment=PORT=__PORT__
+Environment=KR_DATA_DIR=__DATA_DIR__
+Environment=KR_BACKUP_DIR=__BACKUP_DIR__
+ExecStart=/usr/bin/python3 __APP_DIR__/klyuchremont/server.py
 
 Restart=always
 RestartSec=3
@@ -28,7 +29,7 @@ NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
 ProtectHome=yes
-ReadWritePaths=/var/lib/klyuchremont
+ReadWritePaths=__DATA_DIR__
 ProtectKernelTunables=yes
 ProtectKernelModules=yes
 ProtectControlGroups=yes
@@ -41,11 +42,9 @@ AmbientCapabilities=
 SystemCallFilter=@system-service
 SystemCallErrorNumber=EPERM
 
-# Периодическая проверка живости: systemd перезапустит сервис, если /healthz не ok.
-# (Если задать WatchdogSec, приложение должно слать sd_notify — пока не делаем.)
 StandardOutput=journal
 StandardError=journal
-SyslogIdentifier=klyuchremont
+SyslogIdentifier=__SERVICE__
 
 [Install]
 WantedBy=multi-user.target

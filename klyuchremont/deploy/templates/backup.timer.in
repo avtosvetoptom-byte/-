@@ -1,0 +1,12 @@
+[Unit]
+Description=__SITE_TITLE__: ежедневная резервная копия заявок
+
+[Timer]
+# Каждый сайт бэкапится в свою минуту, чтобы 10 сайтов не били диск
+# одновременно и не мешали друг другу на 1 vCPU.
+OnCalendar=*-*-* __BACKUP_TIME__:00
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target
