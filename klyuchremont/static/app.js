@@ -15,3 +15,20 @@ document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{$(
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});document.querySelectorAll('[data-category]').forEach(a=>{a.hidden=b.dataset.filter!=='all'&&a.dataset.category!==b.dataset.filter;});}));
 document.querySelectorAll('.project-open').forEach(b=>b.addEventListener('click',()=>{$('#gallery-title').textContent=b.dataset.title;$('#gallery-img').src=b.dataset.img;$('#gallery-img').alt=b.dataset.title;$('#gallery').showModal();}));$('#close-gallery').addEventListener('click',()=>$('#gallery').close());
 const form=$('#lead-form');form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button');if(b.disabled)return;const d=Object.fromEntries(new FormData(form));d.consent=form.elements.consent.checked;Object.assign(d,values());b.disabled=true;$('#status').textContent='Сохраняем запрос…';try{const r=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const result=await r.json();if(!r.ok)throw new Error(result.error||'Не удалось сохранить запрос');$('#status').textContent=`Запрос № ${result.id} сохранён. Это не подтверждение выезда. Спасибо!`;form.reset();}catch(error){$('#status').textContent=error.message==='Failed to fetch'?'Нет связи с сервером. Данные не отправлены. Повторите позже.':error.message;}finally{b.disabled=false;}});
+// Optional motion: never override the visitor's reduced-motion preference.
+const heroMotion = document.querySelector('#hero-motion');
+const motionToggle = document.querySelector('#motion-toggle');
+if (heroMotion && motionToggle) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
+  function syncMotion() {
+    heroMotion.classList.toggle('motion-paused', paused || reducedMotion.matches || document.hidden);
+    motionToggle.hidden = reducedMotion.matches;
+    motionToggle.setAttribute('aria-pressed', String(paused));
+    motionToggle.textContent = paused ? 'Продолжить анимацию' : 'Приостановить анимацию';
+  }
+  motionToggle.addEventListener('click', () => { paused = !paused; syncMotion(); });
+  reducedMotion.addEventListener('change', syncMotion);
+  document.addEventListener('visibilitychange', syncMotion);
+  syncMotion();
+}
