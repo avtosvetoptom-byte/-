@@ -1,0 +1,20 @@
+# Секреты и переменные окружения — НИКОГДА не коммитить
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+secrets.json
+
+# Логи и системные файлы
+*.log
+.DS_Store
+Thumbs.db
+
+# Зависимости и сборка (на будущее)
+node_modules/
+dist/
+build/
+.venv/
+__pycache__/
