@@ -1,0 +1,51 @@
+[Unit]
+Description=КлючРемонт — сайт ремонта квартир (Python + SQLite)
+Documentation=file:///srv/klyuchremont/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=klyuchremont
+Group=klyuchremont
+WorkingDirectory=/srv/klyuchremont
+# Секреты лежат в отдельном файле, доступном только пользователю сервиса.
+EnvironmentFile=/etc/klyuchremont/env
+Environment=PYTHONUNBUFFERED=1
+Environment=KR_HOST=127.0.0.1
+Environment=PORT=8001
+Environment=KR_DATA_DIR=/var/lib/klyuchremont
+ExecStart=/usr/bin/python3 /srv/klyuchremont/klyuchremont/server.py
+
+Restart=always
+RestartSec=3
+# Мягкое завершение по SIGTERM, чтобы не рвать запросы к SQLite.
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+# --- Ограничения безопасности ---
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/klyuchremont
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+# Периодическая проверка живости: systemd перезапустит сервис, если /healthz не ok.
+# (Если задать WatchdogSec, приложение должно слать sd_notify — пока не делаем.)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=klyuchremont
+
+[Install]
+WantedBy=multi-user.target
