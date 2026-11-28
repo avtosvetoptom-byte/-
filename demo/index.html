@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КлючРемонт — ремонт квартир под ключ в Самаре | от 12 000 ₽/м²</title>
+<meta name="description" content="Ремонт квартир под ключ в Самаре. Косметический и капитальный ремонт, дизайн-проект, гарантия 2 года. Рассчитайте стоимость за 1 минуту.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">Ключ<span>Ремонт</span></a>
+    <nav class="nav" id="nav">
+      <a href="#services">Услуги</a>
+      <a href="#prices">Цены</a>
+      <a href="#works">Наши работы</a>
+      <a href="#steps">Как мы работаем</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+78462000000" class="phone">+7 (846) 200-00-00</a>
+      <a href="#calc" class="btn btn-primary btn-sm">Рассчитать ремонт</a>
+      <button class="burger" id="burger" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <div class="badge">✓ Гарантия 2 года · Договор · Без предоплаты за материалы</div>
+      <h1>Ремонт квартир под ключ<br>в Самаре <span>от 12 000 ₽/м²</span></h1>
+      <p class="lead">Делаем ремонт, который не нужно переделывать. Фиксируем цену в договоре, соблюдаем сроки и присылаем фотоотчёты каждый день.</p>
+      <div class="hero-btns">
+        <a href="#calc" class="btn btn-primary btn-lg">Рассчитать мой ремонт →</a>
+        <a href="#works" class="btn btn-outline btn-lg">Смотреть работы</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>127</strong><span>ремонтов<br>сдано в срок</span></div>
+        <div><strong>8 лет</strong><span>на рынке<br>Самары</span></div>
+        <div><strong>4.9 ★</strong><span>рейтинг<br>на Авито и 2ГИС</span></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="images/hero.jpg" alt="Отремонтированная гостиная">
+      <div class="hero-card">
+        <strong>Квартира 54 м², Промышленный район</strong>
+        <span>Капитальный ремонт — 38 дней, 890 000 ₽</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="container">
+    <h2>Что мы делаем</h2>
+    <p class="section-sub">Выберите формат — подберём бригаду и смету под ваш бюджет</p>
+    <div class="cards">
+      <article class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Косметический ремонт</h3>
+        <p>Покраска, обои, ламинат, натяжной потолок, замена сантехники. Идеально, если квартира в хорошем состоянии.</p>
+        <ul><li>от 12 000 ₽/м²</li><li>14–25 дней</li></ul>
+        <a href="#calc" class="link">Рассчитать →</a>
+      </article>
+      <article class="card featured">
+        <div class="card-icon">🔑</div>
+        <h3>Ремонт под ключ <span class="tag">Популярно</span></h3>
+        <p>Полный цикл: демонтаж, черновая отделка, чистовая, мебель и техника. Заезжаете — всё готово.</p>
+        <ul><li>от 18 000 ₽/м²</li><li>30–60 дней</li></ul>
+        <a href="#calc" class="link">Рассчитать →</a>
+      </article>
+      <article class="card">
+        <div class="card-icon">📐</div>
+        <h3>Дизайн-проект</h3>
+        <p>Планировка, 3D-визуализация, ведомость материалов. Помогает сэкономить до 15% на ремонте.</p>
+        <ul><li>от 1 500 ₽/м²</li><li>10–14 дней</li></ul>
+        <a href="#calc" class="link">Рассчитать →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="calc">
+  <div class="container calc-grid">
+    <div>
+      <h2>Рассчитайте стоимость за 1 минуту</h2>
+      <p class="section-sub">Укажите площадь и тип ремонта — покажем ориентировочную смету. Точную посчитаем после бесплатного выезда замерщика.</p>
+      <div class="calc-box">
+        <label>Площадь квартиры, м²
+          <input type="number" id="area" value="54" min="10" max="300">
+        </label>
+        <label>Тип ремонта
+          <select id="type">
+            <option value="12000">Косметический — 12 000 ₽/м²</option>
+            <option value="18000" selected>Под ключ — 18 000 ₽/м²</option>
+            <option value="25000">Премиум — 25 000 ₽/м²</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="design"> Нужен дизайн-проект (+1 500 ₽/м²)</label>
+        <div class="calc-result">
+          <span>Ориентировочная стоимость:</span>
+          <strong id="total">972 000 ₽</strong>
+          <small id="duration">Срок: 30–60 дней</small>
+        </div>
+        <a href="#contact" class="btn btn-primary btn-lg" style="width:100%">Получить точную смету бесплатно</a>
+      </div>
+    </div>
+    <div class="calc-img">
+      <img src="images/project-kitchen.jpg" alt="Кухня после ремонта">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="prices">
+  <div class="container">
+    <h2>Честные цены без «сюрпризов»</h2>
+    <p class="section-sub">Цена фиксируется в договоре после выезда замерщика. Не вырастет в процессе.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Услуга</th><th>Цена</th><th>Срок</th></tr></thead>
+        <tbody>
+          <tr><td>Покраска стен (2 слоя)</td><td>от 450 ₽/м²</td><td>2–3 дня</td></tr>
+          <tr><td>Поклейка обоев</td><td>от 550 ₽/м²</td><td>2–4 дня</td></tr>
+          <tr><td>Укладка ламината</td><td>от 700 ₽/м²</td><td>2–3 дня</td></tr>
+          <tr><td>Натяжной потолок</td><td>от 650 ₽/м²</td><td>1 день</td></tr>
+          <tr><td>Замена сантехники</td><td>от 15 000 ₽</td><td>3–5 дней</td></tr>
+          <tr><td>Ремонт ванной под ключ</td><td>от 180 000 ₽</td><td>14–21 день</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="works">
+  <div class="container">
+    <h2>Наши работы</h2>
+    <p class="section-sub">Реальные квартиры наших клиентов в Самаре</p>
+    <div class="works-grid">
+      <article class="work">
+        <img src="images/project-kitchen.jpg" alt="Кухня">
+        <div><strong>Кухня 12 м², Октябрьский район</strong><span>Под ключ · 21 день · 240 000 ₽</span></div>
+      </article>
+      <article class="work">
+        <img src="images/project-bedroom.jpg" alt="Спальня">
+        <div><strong>Спальня 18 м², Кировский район</strong><span>Косметика + мебель · 16 дней · 310 000 ₽</span></div>
+      </article>
+      <article class="work">
+        <img src="images/hero.jpg" alt="Гостиная">
+        <div><strong>Гостиная 24 м², Промышленный район</strong><span>Капитальный · 38 дней · 890 000 ₽</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="steps">
+  <div class="container">
+    <h2>Как мы работаем</h2>
+    <div class="steps">
+      <div class="step"><span>1</span><h3>Заявка и консультация</h3><p>Обсуждаем пожелания по телефону, отвечаем на вопросы. Бесплатно.</p></div>
+      <div class="step"><span>2</span><h3>Выезд замерщика</h3><p>Замеряем, слушаем вас, считаем точную смету за 1 день.</p></div>
+      <div class="step"><span>3</span><h3>Договор и старт</h3><p>Фиксируем цену и сроки. Закупаем материалы по оптовым ценам.</p></div>
+      <div class="step"><span>4</span><h3>Ремонт с фотоотчётами</h3><p>Присылаем фото каждый день в WhatsApp. Вы всегда в курсе.</p></div>
+      <div class="step"><span>5</span><h3>Сдача и гарантия</h3><p>Убираем за собой, проверяем вместе, даём гарантию 2 года.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="reviews">
+  <div class="container">
+    <h2>Отзывы клиентов</h2>
+    <div class="cards">
+      <article class="card"><p>«Делали двушку в Промышленном. Боялись, что затянут, но сдали за 40 дней как в договоре. Фото присылали каждый вечер.»</p><strong>— Анна, 34 года ★★★★★</strong></article>
+      <article class="card"><p>«Смета не выросла ни на рубль. Что озвучили на замере — то и в итоге заплатили. Редкая честность.»</p><strong>— Дмитрий, 41 год ★★★★★</strong></article>
+      <article class="card"><p>«После ремонта оставили гарантию и через полгода приехали подтянуть дверцы шкафа бесплатно. Рекомендую.»</p><strong>— Ольга, 52 года ★★★★★</strong></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container narrow">
+    <h2>Частые вопросы</h2>
+    <details><summary>Нужна ли предоплата?</summary><p>Только 30% на закупку материалов после подписания договора. Остальное — после сдачи каждого этапа.</p></details>
+    <details><summary>Можно ли делать ремонт, пока мы живём в квартире?</summary><p>Да, если это косметика. Для капитального лучше съехать — так быстрее и чище.</p></details>
+    <details><summary>Что если цена вырастет в процессе?</summary><p>Цена зафиксирована в договоре. Если мы ошиблись в смете — это наши расходы, не ваши.</p></details>
+    <details><summary>Вы работаете по договору?</summary><p>Да, официальный договор, ИП, все чеки и гарантия 2 года в договоре.</p></details>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="container cta-box">
+    <h2>Оставьте заявку — перезвоним за 15 минут</h2>
+    <p>Расскажем по ценам, срокам и ответим на вопросы. Без спама и навязывания.</p>
+    <form id="leadForm" class="lead-form">
+      <input type="text" id="name" placeholder="Ваше имя" required>
+      <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+      <select id="need"><option>Косметический ремонт</option><option>Ремонт под ключ</option><option>Дизайн-проект</option><option>Пока не знаю, нужна консультация</option></select>
+      <button class="btn btn-dark btn-lg" type="submit">Получить консультацию →</button>
+    </form>
+    <p class="form-note" id="formNote">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+    <div class="contacts">
+      <span>📞 +7 (846) 200-00-00</span><span>✉️ info@klyuchremont.ru</span><span>📍 Самара, ул. Примерная, 10</span><span>🕐 Пн–Сб 9:00–20:00</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">© 2026 КлючРемонт · Демо-сайт для портфолио · Сделано на заказ</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
