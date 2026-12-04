@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telegram-боты: «КлючРемонт» и «Люди любят» — Интерактивное демо</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --accent: #38bdf8;
+    --tg-bg: #0e1621;
+    --tg-header: #17212b;
+    --tg-msg: #182533;
+    --tg-user: #2b5278;
+    --tg-btn: #203040;
+    --tg-btn-hover: #293d52;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; }
+  }
+  /* Phone Simulator */
+  .phone {
+    background: var(--tg-bg);
+    border: 8px solid #1e293b;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    display: flex;
+    flex-direction: column;
+    height: 690px;
+  }
+  .tg-top {
+    background: var(--tg-header);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #101921;
+  }
+  .tg-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e85d26, #f59e0b);
+    flex-shrink: 0;
+  }
+  .tg-title h3 { font-size: 15px; font-weight: 600; }
+  .tg-title span { font-size: 12px; color: #38bdf8; }
+  .tg-switch {
+    display: flex;
+    background: #101921;
+    padding: 6px;
+    gap: 6px;
+  }
+  .tg-switch button {
+    flex: 1;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: .2s;
+  }
+  .tg-switch button.active {
+    background: #2b5278;
+    color: #fff;
+  }
+  .tg-chat {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: radial-gradient(circle at center, #131e2c 0%, #0e1621 100%);
+  }
+  .msg {
+    max-width: 92%;
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    animation: fadeIn .18s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .msg-bot {
+    background: var(--tg-msg);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .msg-user {
+    background: var(--tg-user);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .msg-time {
+    font-size: 10px;
+    color: #6c7883;
+    text-align: right;
+    margin-top: 4px;
+  }
+  .inline-kb {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .kb-row {
+    display: flex;
+    gap: 5px;
+  }
+  .kb-btn {
+    flex: 1;
+    background: var(--tg-btn);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: background .15s;
+  }
+  .kb-btn:hover { background: var(--tg-btn-hover); }
+  .tg-input-bar {
+    background: var(--tg-header);
+    padding: 10px 12px;
+    display: flex;
+    gap: 8px;
+    border-top: 1px solid #101921;
+  }
+  .tg-input-bar input {
+    flex: 1;
+    background: #0e1621;
+    border: 1px solid #243447;
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 18px;
+    font-size: 13px;
+    outline: none;
+  }
+  .tg-input-bar button {
+    background: #2b5278;
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    padding: 0 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Info Column */
+  .info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .card h2 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+  .card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+  }
+  .steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .steps li {
+    background: rgba(15,23,42,.55);
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .steps code {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(56,189,248,.15);
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .lead-log {
+    background: #090e17;
+    border: 1px dashed #38bdf8;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: monospace;
+    font-size: 12.5px;
+    color: #a7f3d0;
+    min-height: 64px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- LEFT: LIVE TELEGRAM SIMULATOR -->
+  <div class="phone">
+    <div class="tg-switch">
+      <button id="btnBotRemont" class="active" onclick="switchBot('remont')">🛠 Бот «КлючРемонт»</button>
+      <button id="btnBotBeauty" onclick="switchBot('beauty')">❤️ Бот «Люди любят»</button>
+    </div>
+    <div class="tg-top">
+      <div class="tg-avatar" id="botAvatar">🛠</div>
+      <div class="tg-title">
+        <h3 id="botName">КлючРемонт · Самара</h3>
+        <span>бот · онлайн 24/7</span>
+      </div>
+    </div>
+
+    <div class="tg-chat" id="chatBox"></div>
+
+    <div class="tg-input-bar">
+      <input type="text" id="userInput" placeholder="Напишите имя и телефон или команду /start..." onkeydown="if(event.key==='Enter')sendText()">
+      <button onclick="sendText()">➤</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: INSTRUCTIONS & ADMIN NOTIFICATIONS -->
+  <div class="info">
+    <div class="card">
+      <span class="badge">Интерактивный симулятор + готовый код</span>
+      <h2>Два готовых Telegram-бота в твоём проекте!</h2>
+      <p>Слева на экране телефона — <b>живая рабочая демонстрация обоих ботов</b>. Понажимай на кнопки внутри чата и переключись сверху между ботом <b>«КлючРемонт»</b> (ремонт квартир с калькулятором) и <b>«Люди любят»</b> (студия красоты). Можешь прямо так показывать заказчикам с телефона, как будет работать их бот!</p>
+      <p style="margin-bottom:6px;font-weight:600;color:#38bdf8;">🔔 Как приходят заявки владельцу в личку Telegram (проверь — оставь заявку в боте слева):</p>
+      <div class="lead-log" id="adminLog">Здесь появится уведомление, когда клиент оставит заявку или сделает расчёт в боте слева...</div>
+    </div>
+
+    <div class="card">
+      <h2>Где лежат готовые файлы ботов в проекте:</h2>
+      <ul class="steps">
+        <li>📂 <code>telegram-bots/bot_klyuchremont.py</code> — полный код бота для ремонта квартир (калькулятор м² × тариф + дизайн-проект + приём заявок).</li>
+        <li>📂 <code>telegram-bots/bot_lyudi_lyubyat.py</code> — полный код бота для студии красоты «Люди любят» (прайс по 4 вкладкам, мастера, акции, запись в DIKIDI и в боте).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Как подключить бота к настоящему Telegram за 2 минуты:</h2>
+      <ul class="steps">
+        <li><b>Шаг 1.</b> Открой в Телеграме официального бота <code>@BotFather</code> → отправь команду <code>/newbot</code> → введи имя (например, <i>КлючРемонт Самара</i>) и никнейм (например, <i>KlyuchRemontSamaraBot</i>).</li>
+        <li><b>Шаг 2.</b> Скопируй выданный <b>HTTP API Token</b> (или пришли его сюда мне — я сам пропишу его в код и подключу также формы заявок на обоих твоих сайтах прямо к твоему Telegram!).</li>
+        <li><b>Шаг 3.</b> Узнай свой личный Telegram ID через бота <code>@userinfobot</code> — именно на этот ID бот будет мгновенно присылать все заявки с сайтов и из бота.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentBot = 'remont';
+let waitStep = null;
+let calcData = { typeTitle: 'Капитальный ремонт', rate: 9000, area: 55, total: 495000 };
+
+const chatBox = document.getElementById('chatBox');
+const adminLog = document.getElementById('adminLog');
+
+function nowTime() {
+  const d = new Date();
+  return d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+}
+
+function addMsg(html, who='bot', buttons=[]) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + (who === 'bot' ? 'msg-bot' : 'msg-user');
+  div.innerHTML = `<div>${html}</div>`;
+  if (buttons && buttons.length) {
+    const kb = document.createElement('div');
+    kb.className = 'inline-kb';
+    buttons.forEach(row => {
+      const r = document.createElement('div');
+      r.className = 'kb-row';
+      row.forEach(b => {
+        const btn = document.createElement('button');
+        btn.className = 'kb-btn';
+        btn.textContent = b.text;
+        btn.onclick = () => handleBtn(b.action, b.text);
+        r.appendChild(btn);
+      });
+      kb.appendChild(r);
+    });
+    div.appendChild(kb);
+  }
+  const t = document.createElement('div');
+  t.className = 'msg-time';
+  t.textContent = nowTime();
+  div.appendChild(t);
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function switchBot(mode) {
+  currentBot = mode;
+  waitStep = null;
+  document.getElementById('btnBotRemont').classList.toggle('active', mode === 'remont');
+  document.getElementById('btnBotBeauty').classList.toggle('active', mode === 'beauty');
+  const av = document.getElementById('botAvatar');
+  const nm = document.getElementById('botName');
+  chatBox.innerHTML = '';
+
+  if (mode === 'remont') {
+    av.textContent = '🛠';
+    av.style.background = 'linear-gradient(135deg, #e85d26, #f59e0b)';
+    nm.textContent = 'КлючРемонт · Самара';
+    showRemontMenu();
+  } else {
+    av.textContent = '❤️';
+    av.style.background = 'linear-gradient(135deg, #d42836, #7d2932)';
+    nm.textContent = 'Люди любят · Студия красоты';
+    showBeautyMenu();
+  }
+}
+
+function showRemontMenu() {
+  addMsg(
+    `🛠 <b>КлючРемонт — Ремонт квартир в Самаре и Новокуйбышевске</b><br><br>` +
+    `Рассчитайте бюджет ремонта за 3 клика без звонков или запишитесь на бесплатный замер со сметой:`,
+    'bot',
+    [
+      [{ text: '🧮 Рассчитать стоимость ремонта', action: 'r_calc' }],
+      [{ text: '📦 Форматы и цены за м²', action: 'r_packs' }, { text: '📋 Этапы и гарантии', action: 'r_steps' }],
+      [{ text: '📐 Вызвать замерщика бесплатно', action: 'r_lead' }]
+    ]
+  );
+}
+
+function showBeautyMenu() {
+  addMsg(
+    `❤️ <b>Добро пожаловать в студию «Люди любят» (Самара)!</b><br>` +
+    `Рейтинг ★ 5.0 на 2ГИС · «Хорошее место 2026»<br><br>` +
+    `Выберите направление, чтобы посмотреть прайс или записаться:`,
+    'bot',
+    [
+      [{ text: '💆‍♀️ Терапия и осанка', action: 'b_therapy' }, { text: '🌿 Классика', action: 'b_classic' }],
+      [{ text: '✨ Брови и ресницы', action: 'b_brows' }, { text: '🌸 Депиляция', action: 'b_wax' }],
+      [{ text: '🎁 Акции и комбо', action: 'b_offers' }, { text: '📍 Контакты', action: 'b_contacts' }],
+      [{ text: '📝 Записаться через бота', action: 'b_book' }]
+    ]
+  );
+}
+
+function handleBtn(action, label) {
+  addMsg(label, 'user');
+
+  // REMONT ACTIONS
+  if (action === 'r_menu') return showRemontMenu();
+  if (action === 'r_packs') {
+    return addMsg(
+      `📦 <b>Форматы ремонта (работы по смете):</b><br><br>` +
+      `• <b>Косметический — от 4 500 ₽/м²</b> (обои/покраска, ламинат, чистовая сантехника и электрика)<br>` +
+      `• <b>Капитальный — от 9 000 ₽/м²</b> (выравнивание по маякам, стяжка, разводка электрики и труб, санузел под ключ)<br>` +
+      `• <b>Дизайнерский — от 15 000 ₽/м²</b> (керамогранит, скрытые двери, теневой профиль, безвоздушная покраска)`,
+      'bot',
+      [[{ text: '🧮 Рассчитать мою квартиру', action: 'r_calc' }], [{ text: '⬅️ В меню', action: 'r_menu' }]]
+    );
+  }
+  if (action === 'r_steps') {
+    return addMsg(
+      `📋 <b>Работаем официально и без предоплаты за этапы:</b><br><br>` +
+      `1. Бесплатный замер и точная смета.<br>2. Фиксация цены в договоре.<br>3. Оплата поэтапно по актам выполненных работ.<br>4. Помощь в закупке черновых материалов со скидкой.`,
+      'bot',
+      [[{ text: '📐 Вызвать замерщика', action: 'r_lead' }], [{ text: '⬅️ В меню', action: 'r_menu' }]]
+    );
+  }
+  if (action === 'r_calc') {
+    return addMsg(
+      `🧮 <b>Шаг 1 из 3:</b> Выберите формат ремонта:`,
+      'bot',
+      [
+        [{ text: 'Косметический (4 500 ₽/м²)', action: 'rc_t_4500' }],
+        [{ text: 'Капитальный (9 000 ₽/м²)', action: 'rc_t_9000' }],
+        [{ text: 'Дизайнерский (15 000 ₽/м²)', action: 'rc_t_15000' }]
+      ]
+    );
+  }
+  if (action.startsWith('rc_t_')) {
+    const rate = parseInt(action.replace('rc_t_', ''), 10);
+    calcData.rate = rate;
+    calcData.typeTitle = rate === 4500 ? 'Косметический' : (rate === 9000 ? 'Капитальный' : 'Дизайнерский');
+    return addMsg(
+      `🧮 <b>Шаг 2 из 3:</b> Выберите площадь вашей квартиры:`,
+      'bot',
+      [
+        [{ text: '35 м² (1-к)', action: 'rc_a_35' }, { text: '45 м²', action: 'rc_a_45' }, { text: '55 м² (2-к)', action: 'rc_a_55' }],
+        [{ text: '70 м² (3-к)', action: 'rc_a_70' }, { text: '85 м²', action: 'rc_a_85' }, { text: '100 м²', action: 'rc_a_100' }]
+      ]
+    );
+  }
+  if (action.startsWith('rc_a_')) {
+    calcData.area = parseInt(action.replace('rc_a_', ''), 10);
+    return addMsg(
+      `🧮 <b>Шаг 3 из 3:</b> Площадь <b>${calcData.area} м²</b>. Добавить полный дизайн-проект (+1 500 ₽/м²)?`,
+      'bot',
+      [
+        [{ text: 'Да, с дизайн-проектом', action: 'rc_d_1' }],
+        [{ text: 'Нет, без дизайн-проекта', action: 'rc_d_0' }]
+      ]
+    );
+  }
+  if (action.startsWith('rc_d_')) {
+    const withDes = action === 'rc_d_1';
+    const works = calcData.area * calcData.rate;
+    const des = withDes ? calcData.area * 1500 : 0;
+    calcData.total = works + des;
+    return addMsg(
+      `✅ <b>Предварительный расчёт вашей квартиры:</b><br><br>` +
+      `• Формат: <b>${calcData.typeTitle}</b><br>` +
+      `• Площадь: <b>${calcData.area} м²</b><br>` +
+      `• Работы: <b>${works.toLocaleString('ru-RU')} ₽</b><br>` +
+      `• Дизайн-проект: <b>${des.toLocaleString('ru-RU')} ₽</b><br>` +
+      `━━━━━━━━━━━━━━━━<br>` +
+      `💰 <b>ИТОГО: ${calcData.total.toLocaleString('ru-RU')} ₽</b>`,
+      'bot',
+      [
+        [{ text: '📐 Зафиксировать цену и вызвать замерщика', action: 'r_lead' }],
+        [{ text: '🔄 Пересчитать заново', action: 'r_calc' }, { text: '⬅️ В меню', action: 'r_menu' }]
+      ]
+    );
+  }
+  if (action === 'r_lead') {
+    waitStep = 'remont_lead';
+    return addMsg(
+      `📐 Напишите в поле ввода внизу <b>ваше имя и телефон</b> (например: <i>Алексей, +7927...</i>), и заявка сразу улетит мастеру:`,
+      'bot'
+    );
+  }
+
+  // BEAUTY ACTIONS
+  if (action === 'b_menu') return showBeautyMenu();
+  if (action === 'b_therapy') {
+    return addMsg(
+      `💆‍♀️ <b>Терапия, коррекция осанки и нутрициология:</b><br><br>` +
+      `• Консультация специалиста — <b>1 000 ₽</b><br>` +
+      `• Комплексная коррекция фигуры — <b>от 25 000 ₽</b><br>` +
+      `• Детский и подростковый массаж (40 мин) — <b>от 2 100 ₽</b><br>` +
+      `• Миофасциальный массаж (60 мин) — <b>3 500 ₽</b><br>` +
+      `• Испанский массаж (60 мин) — <b>4 400 ₽</b><br>` +
+      `• Стоун-терапия — <b>2 500 ₽</b> | Антицеллюлитный — <b>2 500–3 000 ₽</b>`,
+      'bot',
+      [[{ text: '📝 Записаться', action: 'b_book' }, { text: '⬅️ Назад', action: 'b_menu' }]]
+    );
+  }
+  if (action === 'b_classic') {
+    return addMsg(
+      `🌿 <b>Классический массаж:</b><br>` +
+      `Общий массаж тела, спины и шейно-воротниковой зоны. Снятие усталости по доступному прайсу.<br>` +
+      `📞 Телефон администратора: <b>Онлайн-запись</b>`,
+      'bot',
+      [[{ text: '📝 Записаться', action: 'b_book' }, { text: '⬅️ Назад', action: 'b_menu' }]]
+    );
+  }
+  if (action === 'b_brows') {
+    return addMsg(
+      `✨ <b>Брови и ресницы:</b><br><br>` +
+      `• Ламинирование ресниц — <b>1 800 ₽</b><br>` +
+      `• Ламинирование бровей с уходом — <b>1 700 ₽</b><br>` +
+      `• Коррекция и окрашивание бровей — <b>1 000 ₽</b><br>` +
+      `• 🔥 Комплекс «ресницы + брови» — <b>2 800 / 3 400 ₽</b>`,
+      'bot',
+      [[{ text: '📝 Записаться', action: 'b_book' }, { text: '⬅️ Назад', action: 'b_menu' }]]
+    );
+  }
+  if (action === 'b_wax') {
+    return addMsg(
+      `🌸 <b>Восковая депиляция:</b><br>` +
+      `• Подмышки — <b>400 ₽</b> | Глубокое бикини — <b>1 300 ₽</b><br>` +
+      `• Голени/бёдра — <b>800 ₽</b> | Ноги полностью — <b>1 500 ₽</b>`,
+      'bot',
+      [[{ text: '📝 Записаться', action: 'b_book' }, { text: '⬅️ Назад', action: 'b_menu' }]]
+    );
+  }
+  if (action === 'b_offers') {
+    return addMsg(
+      `🎁 <b>Акции студии «Люди любят»:</b><br>` +
+      `• Скидка <b>10%</b> на курс процедур<br>` +
+      `• «Ресничное комбо для подруг» (ламинирование для двоих) — <b>3 000 ₽</b><br>` +
+      `• Подарочные сертификаты`,
+      'bot',
+      [[{ text: '📝 Записаться по акции', action: 'b_book' }, { text: '⬅️ Назад', action: 'b_menu' }]]
+    );
+  }
+  if (action === 'b_contacts') {
+    return addMsg(
+      `📍 <b>г. Самара, ул. Чернореченская, 21, 4 этаж, офис 437В</b><br>` +
+      `🕐 Ежедневно с 10:00 до 19:00<br>` +
+      `📞 Онлайн-запись`,
+      'bot',
+      [[{ text: '📝 Записаться', action: 'b_book' }, { text: '⬅️ Назад', action: 'b_menu' }]]
+    );
+  }
+  if (action === 'b_book') {
+    waitStep = 'beauty_lead';
+    return addMsg(
+      `📝 Напишите в поле ввода внизу <b>ваше имя, телефон и желаемую услугу</b> — администратор подберёт ближайшее окошко:`,
+      'bot'
+    );
+  }
+}
+
+function sendText() {
+  const inp = document.getElementById('userInput');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = '';
+  addMsg(txt, 'user');
+
+  if (txt === '/start') {
+    return currentBot === 'remont' ? showRemontMenu() : showBeautyMenu();
+  }
+
+  if (waitStep === 'remont_lead') {
+    waitStep = null;
+    adminLog.innerHTML =
+      `🔥 [УВЕДОМЛЕНИЕ МАСТЕРУ В TELEGRAM]<br>` +
+      `Бот: КлючРемонт<br>` +
+      `Клиент: ${txt}<br>` +
+      `Расчёт: ${calcData.typeTitle}, ${calcData.area} м², ориентир ${calcData.total.toLocaleString('ru-RU')} ₽`;
+    return addMsg(
+      `✅ <b>Спасибо! Заявка передана инженеру-сметчику!</b><br>Мы свяжемся с вами по указанному контакту: <b>${txt}</b>.`,
+      'bot',
+      [[{ text: '⬅️ Вернуться в меню', action: 'r_menu' }]]
+    );
+  }
+
+  if (waitStep === 'beauty_lead') {
+    waitStep = null;
+    adminLog.innerHTML =
+      `🔔 [УВЕДОМЛЕНИЕ АДМИНИСТРАТОРУ В TELEGRAM]<br>` +
+      `Бот: Студия «Люди любят»<br>` +
+      `Заявка клиента: ${txt}`;
+    return addMsg(
+      `❤️ <b>Спасибо! Ваша заявка отправлена администратору студии «Люди любят»!</b><br>Мы скоро напишем или позвоним вам для подтверждения времени.`,
+      'bot',
+      [[{ text: '⬅️ Вернуться в меню', action: 'b_menu' }]]
+    );
+  }
+
+  addMsg(
+    `Выберите нужный пункт с помощью кнопок меню ниже или нажмите /start:`,
+    'bot',
+    currentBot === 'remont' ? [[{ text: '📋 Открыть меню «КлючРемонт»', action: 'r_menu' }]] : [[{ text: '📋 Открыть меню «Люди любят»', action: 'b_menu' }]]
+  );
+}
+
+// Init
+switchBot('remont');
+</script>
+</body>
+</html>
