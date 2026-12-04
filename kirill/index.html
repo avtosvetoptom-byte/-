@@ -640,9 +640,14 @@
       <a href="#reviews">Отзывы выживших</a>
     </nav>
 
-    <button class="btn btn-tape" onclick="toggleKirillLevel(this)">
-      📏 Включить «Уровень Кирилла»
-    </button>
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+      <a href="tel:+79879447806" class="btn btn-yellow" style="padding:9px 14px; font-size:14px;">
+        📞 +7 (987) 944-78-06
+      </a>
+      <button class="btn btn-tape" onclick="toggleKirillLevel(this)">
+        📏 Включить «Уровень Кирилла»
+      </button>
+    </div>
   </div>
 </header>
 
@@ -660,8 +665,9 @@
       </p>
 
       <div class="hero-buttons">
-        <a href="#calc" class="btn btn-yellow">🧮 Посчитать ущерб квартире</a>
-        <button class="btn btn-tape" onclick="openOrderModal()">🚨 Вызвать Кирилла на объект</button>
+        <a href="tel:+79879447806" class="btn btn-yellow">📞 Позвонить Кириллу: +7 (987) 944-78-06</a>
+        <a href="#calc" class="btn btn-tape">🧮 Посчитать ущерб квартире</a>
+        <button class="btn btn-tape" onclick="openOrderModal()">🚨 Вызвать на объект</button>
       </div>
 
       <div class="stats-row">
@@ -907,6 +913,9 @@
 
 <footer>
   <div class="container">
+    <p style="font-size:18px; margin-bottom:10px;">
+      📞 Прямой номер мастера Кирилла: <a href="tel:+79879447806" style="color:var(--yellow); font-weight:900; text-decoration:none;">+7 (987) 944-78-06</a>
+    </p>
     <p><strong>© КириллСтройТяпЛяп™</strong> — Шуточный сайт-пародия, посвящённый легендарному мастеру Кириллу.</p>
     <p style="margin-top:6px;">При создании сайта ни один строительный уровень не пострадал (потому что его даже не доставали).</p>
   </div>
@@ -1046,7 +1055,7 @@ function downloadNapkinContract() {
 3.2. Всё, что держится на синей изоленте и монтажной пене, трогать запрещено.
 3.3. Гарантия действует до момента выхода Кирилла за порог квартиры.
 
-Подпись Кирилла: [Крестик и пятно от кофе]
+Телефон Кирилла (если ещё не сменил симку): +7 (987) 944-78-06\nПодпись Кирилла: [Крестик и пятно от кофе]
 =====================================================`;
 
   const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
