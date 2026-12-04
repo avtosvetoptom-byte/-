@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (phone) text += ` Мой телефон: ${phone}.`;
     if (comment) text += ` ${comment}`;
     text += ' Подскажите, пожалуйста, удобное время.';
-    window.open('https://wa.me/79272152855?text=' + encodeURIComponent(text), '_blank');
+    alert('Спасибо! Ваша заявка сформирована:\n' + text);
   });
 
   // Header shadow on scroll

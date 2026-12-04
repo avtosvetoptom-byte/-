@@ -40,7 +40,7 @@ function downloadEstimate() {
     "--------------------------------------",
     "ИТОГО ОРИЕНТИР ПО РАБОТАМ: " + c.total.toLocaleString("ru-RU") + " ₽",
     "Выезд инженера и точная смета на объекте — БЕСПЛАТНО (0 ₽).",
-    "Телефон: +7 (919) 818-19-85"
+    "Онлайн-расчёт с сайта АкваПрофи"
   ].join("\n");
   const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
@@ -55,7 +55,7 @@ function sendCalcWhatsApp() {
   const msg = "Здравствуйте! Рассчитал стоимость сантехники на сайте: " +
               c.details.join(", ") + ". Итого ориентир: " + c.total.toLocaleString("ru-RU") +
               " ₽. Подскажите, когда можно пригласить мастера на замер?";
-  window.open("https://wa.me/79198181985?text=" + encodeURIComponent(msg), "_blank");
+  document.getElementById("order").scrollIntoView({behavior:"smooth"}); alert("Расчёт готов! Оставьте ваш контакт в форме ниже:\n\n" + msg);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -66,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const fd = new FormData(f);
       const msg = `Здравствуйте! Заявка с сайта АкваПрофи. Имя: ${fd.get("name")}, Тел: ${fd.get("phone")}, Задача: ${fd.get("task")}. ${fd.get("comment") || ""}`;
-      window.open("https://wa.me/79198181985?text=" + encodeURIComponent(msg), "_blank");
+      document.getElementById("order").scrollIntoView({behavior:"smooth"}); alert("Расчёт готов! Оставьте ваш контакт в форме ниже:\n\n" + msg);
     });
   }
 });

@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Download TXT
   document.getElementById('downloadTxt').addEventListener('click', () => {
     const { a, name, total, extra } = calc();
-    const text = `КлючРемонт — предварительный расчёт\nПлощадь: ${a} м²\nФормат: ${name}${extra}\nПредварительная стоимость работ: от ${total.toLocaleString('ru-RU')} ₽\n\nНе оферта. Без материалов и непредвиденных работ.\nИтоговая цена и сроки — после осмотра и согласования сметы.\nТелефон: +7 (919) 818-19-85`;
+    const text = `КлючРемонт — предварительный расчёт\nПлощадь: ${a} м²\nФормат: ${name}${extra}\nПредварительная стоимость работ: от ${total.toLocaleString('ru-RU')} ₽\n\nНе оферта. Без материалов и непредвиденных работ.\nИтоговая цена и сроки — после осмотра и согласования сметы.`;
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

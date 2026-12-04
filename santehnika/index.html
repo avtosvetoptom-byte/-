@@ -342,7 +342,7 @@ a { color: inherit; text-decoration: none; }
       <a href="#order">Вызвать мастера</a>
     </nav>
     <div class="header-cta">
-      <a class="phone-link" href="tel:+79198181985">+7 (919) 818-19-85</a>
+      
       <a class="btn btn-accent btn-sm" href="#order">Бесплатный замер</a>
     </div>
   </div>
@@ -359,7 +359,7 @@ a { color: inherit; text-decoration: none; }
       <p class="hero-lead">Собираем надёжные коллекторные узлы без протечек, монтируем инсталляции, водоснабжение, радиаторы и водяной тёплый пол, а также оперативно устраняем любые неисправности. Фиксированная смета до начала работ.</p>
       <div class="hero-btns">
         <a class="btn btn-accent btn-lg" href="#calculator">🧮 Рассчитать стоимость за 30 сек</a>
-        <a class="btn btn-outline btn-lg" href="https://wa.me/79198181985" target="_blank">💬 Написать в WhatsApp</a>
+        <a class="btn btn-outline btn-lg" href="#order" target="_blank">💬 Написать в WhatsApp</a>
       </div>
       <div class="hero-stats">
         <div class="stat"><strong>0 ₽</strong><span>выезд и составление сметы при заказе работ</span></div>
@@ -535,12 +535,12 @@ a { color: inherit; text-decoration: none; }
       <h2 style="font-size:34px;font-weight:800;margin:8px 0 14px;">Вызовите инженера-сантехника на замер или срочный ремонт</h2>
       <p style="color:var(--muted);margin-bottom:22px;">Приедем в удобное для вас время, осмотрим узел, составим детальную смету по работам и материалам и зафиксируем цену в договоре.</p>
       <div class="card" style="margin-bottom:14px;">
-        <strong>📞 Телефон для срочного вызова (08:00–22:00):</strong>
-        <div style="font-size:24px;font-weight:800;color:var(--accent);margin-top:4px;"><a href="tel:+79198181985">+7 (919) 818-19-85</a></div>
+        <strong>⚡ Оперативный выезд мастера (08:00–22:00):</strong>
+        <div style="font-size:18px;font-weight:700;color:var(--accent);margin-top:4px;">Оставьте заявку онлайн — перезвоним за 5 минут</div>
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a class="btn btn-accent" href="https://wa.me/79198181985" target="_blank">Написать в WhatsApp</a>
-        <a class="btn btn-outline" href="https://t.me/+79198181985" target="_blank">Написать в Telegram</a>
+        <a class="btn btn-accent" href="#order" target="_blank">Написать в WhatsApp</a>
+        <a class="btn btn-outline" href="#order" target="_blank">Написать в Telegram</a>
       </div>
     </div>
 
@@ -616,7 +616,7 @@ function downloadEstimate() {
     "--------------------------------------",
     "ИТОГО ОРИЕНТИР ПО РАБОТАМ: " + c.total.toLocaleString("ru-RU") + " ₽",
     "Выезд инженера и точная смета на объекте — БЕСПЛАТНО (0 ₽).",
-    "Телефон: +7 (919) 818-19-85"
+    "Онлайн-расчёт с сайта АкваПрофи"
   ].join("\n");
   const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
@@ -631,7 +631,7 @@ function sendCalcWhatsApp() {
   const msg = "Здравствуйте! Рассчитал стоимость сантехники на сайте: " +
               c.details.join(", ") + ". Итого ориентир: " + c.total.toLocaleString("ru-RU") +
               " ₽. Подскажите, когда можно пригласить мастера на замер?";
-  window.open("https://wa.me/79198181985?text=" + encodeURIComponent(msg), "_blank");
+  document.getElementById("order").scrollIntoView({behavior:"smooth"}); alert("Расчёт готов! Оставьте ваш контакт в форме ниже:\n\n" + msg);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -642,7 +642,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const fd = new FormData(f);
       const msg = `Здравствуйте! Заявка с сайта АкваПрофи. Имя: ${fd.get("name")}, Тел: ${fd.get("phone")}, Задача: ${fd.get("task")}. ${fd.get("comment") || ""}`;
-      window.open("https://wa.me/79198181985?text=" + encodeURIComponent(msg), "_blank");
+      document.getElementById("order").scrollIntoView({behavior:"smooth"}); alert("Расчёт готов! Оставьте ваш контакт в форме ниже:\n\n" + msg);
     });
   }
 });
