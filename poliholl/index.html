@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ПолиХолл Самара — Ремонт полов и укладка напольных покрытий под ключ</title>
+<title>Пол и Холл Самара — Ремонт полов и укладка напольных покрытий под ключ</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -200,7 +200,7 @@
     <a href="#" class="logo">
       <div class="logo-icon">П</div>
       <div>
-        <strong style="font-size:18px; display:block;">ПолиХолл • Самара</strong>
+        <strong style="font-size:18px; display:block;">Пол и Холл • Самара</strong>
         <span style="font-size:12px; color:#fbbf24;">Ремонт полов и укладка покрытий</span>
       </div>
     </a>
@@ -321,7 +321,7 @@
 
 <footer>
   <div class="container">
-    <p><strong>ПолиХолл Самара</strong> — Профессиональный ремонт полов и укладка напольных покрытий</p>
+    <p><strong>Пол и Холл Самара</strong> — Профессиональный ремонт полов и укладка напольных покрытий</p>
     <p style="margin-top:6px;">Сообщество ВКонтакте: <a href="https://vk.ru/club93183627" target="_blank" style="color:#fbbf24;">vk.ru/club93183627</a></p>
   </div>
 </footer>
@@ -386,14 +386,14 @@ function renderPTab(key, btn) {
 function downloadFloorEst() {
   const area = document.getElementById("fAreaLabel").textContent;
   const total = document.getElementById("fTotal").textContent;
-  const txt = `СМЕТА НА РЕМОНТ И УКЛАДКУ ПОЛА (ПолиХолл • Самара)
+  const txt = `СМЕТА НА РЕМОНТ И УКЛАДКУ ПОЛА (Пол и Холл • Самара)
 Площадь: ${area} м²
 Ориентировочная стоимость работ: ${total}
 Бесплатный замер: https://vk.ru/club93183627`;
   const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "Смета_ПолиХолл_Самара.txt";
+  a.download = "Смета_Пол и Холл_Самара.txt";
   a.click();
 }
 
