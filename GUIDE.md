@@ -11,6 +11,7 @@
 | **1** | 💇‍♀️ **Бьюти-студия / сфера услуг «Люди любят»** | https://avtosvetoptom-byte.github.io/-/ | `/` (`index.html`, `styles.css`, `script.js`) |
 | **2** | 🛠 **Ремонт квартир под ключ «КлючРемонт»** | https://avtosvetoptom-byte.github.io/-/klyuchremont/ | `/klyuchremont/` |
 | **3** | 🚰 **Монтаж сантехники и отопления «АкваПрофи»** | https://avtosvetoptom-byte.github.io/-/santehnika/ | `/santehnika/` |
+| **4** | 🏡 **Строительство домов «ДомКонтур» (демо)** | https://avtosvetoptom-byte.github.io/-/domstroi/ | `/domstroi/` |
 
 ---
 
@@ -18,7 +19,8 @@
 
 | Инструмент | Живая ссылка в браузере | Файл в репозитории |
 |---|---|---|
-| **Авито-Пульт (Панель-шпаргалка + анти-спам генератор сообщений)** | https://avtosvetoptom-byte.github.io/-/avito/ | `/avito/index.html` и `/Авито_Панель_Шпаргалка.html` |
+| **Портфолио демо-сайтов (5 ниш)** | https://avtosvetoptom-byte.github.io/-/portfolio/ | `/portfolio/index.html` |
+| **Авито-Пульт (Панель-шпаргалка + генератор сообщений для 4 демо-направлений)** | https://avtosvetoptom-byte.github.io/-/avito/ | `/avito/index.html` и `/Авито_Панель_Шпаргалка.html` |
 | **Интерактивный симулятор Telegram-ботов («КлючРемонт» и «Люди любят»)** | https://avtosvetoptom-byte.github.io/-/telegram_bot_demo.html | `/telegram_bot_demo.html` |
 | **Карусель инфографики для объявления Авито (4 слайда 1600×1200)** | https://avtosvetoptom-byte.github.io/-/Авито_Инфографика_Карусель.html | `/Авито_Слайд_1_Обложка.jpg` .. `/Авито_Слайд_4_Тарифы.jpg` |
 | **Аватарки для профиля Авито (3 варианта 1000×1000)** | https://avtosvetoptom-byte.github.io/-/Аватарки_для_профиля_Авито.html | `/Аватар_Авито_1_Мастер_с_плашкой.jpg` .. `/Аватар_Авито_3_Логотип_Студии.jpg` |
