@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1725">
+<meta name="description" content="Небольшой браузерный платформер в духе классических игр: прыгай, собирай монеты и доберись до маяка.">
+<title>Пиксельное приключение — браузерный платформер</title>
+<style>
+:root{--night:#0c1725;--panel:#142437;--panel2:#1d3448;--mint:#9de1ae;--gold:#ffd36f;--paper:#f4f0df;--muted:#a7bbca;--line:#294056;--blue:#72c9db}*{box-sizing:border-box}html{background:var(--night)}body{margin:0;min-height:100vh;color:var(--paper);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#244563 0,#102339 42%,var(--night) 74%)}button{font:inherit}.page{width:min(1120px,calc(100% - 32px));margin:auto;padding:18px 0 36px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:8px 2px 22px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.02em}.brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#24455a;color:var(--gold);font-size:22px;box-shadow:inset 0 0 0 1px #3a5b6d}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-top:2px}.top-note{color:#c4d4dc;font-size:12px;text-align:right}.intro{text-align:center;margin:12px auto 24px}.eyebrow{font-size:10px;color:var(--mint);font-weight:900;letter-spacing:.2em;text-transform:uppercase}.intro h1{font-size:clamp(32px,6vw,58px);line-height:1.05;letter-spacing:-.04em;margin:10px 0 11px}.intro p{max-width:650px;margin:0 auto;color:var(--muted);font-size:14px}.game-card{background:linear-gradient(180deg,#172a3e,#102235);border:1px solid var(--line);border-radius:22px;padding:15px;box-shadow:0 24px 70px rgba(0,0,0,.28)}.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 4px 12px}.level-title{font-weight:900;letter-spacing:.07em;text-transform:uppercase;font-size:12px}.level-title span{display:block;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.12em;margin-top:3px}.hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.hud-pill{border:1px solid #39536a;background:#0f2031;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:850;color:#e5f0ec;min-width:82px;text-align:center}.hud-pill b{color:var(--gold)}.game-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#84d7e6;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}#game{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(180deg,rgba(7,20,32,.42),rgba(7,20,32,.8));backdrop-filter:blur(2px);z-index:3}.overlay[hidden]{display:none}.overlay-panel{width:min(520px,100%);padding:24px 22px;border-radius:18px;background:rgba(12,28,43,.9);border:1px solid rgba(191,222,214,.28);box-shadow:0 18px 45px rgba(0,0,0,.25)}.overlay-tag{color:var(--gold);font-size:10px;font-weight:950;letter-spacing:.2em;text-transform:uppercase}.overlay h2{font-size:clamp(25px,4vw,40px);line-height:1.08;margin:9px 0}.overlay p{font-size:13px;color:#d3e1e1;line-height:1.6;margin:0 auto 15px;max-width:430px}.key-list{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px 0 18px}.key{border:1px solid #4b6678;background:#1a3348;border-radius:8px;padding:6px 9px;color:#f3f2df;font-size:10px;font-weight:800}.primary{border:0;border-radius:11px;padding:12px 24px;color:#132231;background:var(--gold);font-weight:950;font-size:13px;cursor:pointer;box-shadow:0 5px 0 #c99c40;transition:transform .12s,filter .12s}.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}.primary:active{transform:translateY(2px);box-shadow:0 3px 0 #c99c40}.game-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 5px 2px;color:#afc4d0;font-size:11px}.game-caption strong{color:#f3e3ab}.touch-controls{display:none;position:absolute;left:12px;right:12px;bottom:12px;justify-content:space-between;align-items:flex-end;z-index:2;pointer-events:none}.touch-group{display:flex;gap:9px}.touch-btn{width:54px;height:54px;border:1px solid rgba(255,255,255,.45);border-radius:16px;background:rgba(13,34,48,.68);color:#fff;font-size:21px;font-weight:950;box-shadow:0 4px 14px rgba(0,0,0,.2);touch-action:none;pointer-events:auto;user-select:none;-webkit-user-select:none}.touch-btn.jump{width:68px;height:68px;border-radius:50%;background:rgba(255,211,111,.84);color:#203242;border-color:#fff}.touch-btn:active{transform:scale(.96)}.bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:16px}.info-card{background:rgba(20,36,55,.8);border:1px solid var(--line);border-radius:16px;padding:17px}.info-card h2{margin:0 0 9px;font-size:14px}.info-card p,.info-card li{font-size:12px;color:#b6c7d2;line-height:1.65}.info-card p{margin:0}.info-card ul{padding-left:18px;margin:7px 0 0}.info-card li+li{margin-top:3px}.tag-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.tag-row span{padding:6px 9px;border:1px solid #35516a;border-radius:999px;color:#c3d7dc;background:#12283b;font-size:10px;font-weight:800}.footer{padding:18px 3px 0;text-align:center;color:#829aaa;font-size:10px}.footer a{color:#b8dbdc;text-decoration:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:700px){.page{width:min(100% - 18px,1120px);padding-top:10px}.topbar{padding-bottom:13px}.top-note{font-size:10px}.game-card{padding:8px;border-radius:16px}.game-head{padding:3px 3px 9px}.hud{gap:5px}.hud-pill{font-size:10px;padding:6px 8px;min-width:72px}.level-title{font-size:10px}.level-title span{font-size:9px}.touch-controls{display:flex}.game-caption{font-size:10px}.bottom-grid{grid-template-columns:1fr}.overlay-panel{padding:17px 13px}.overlay p{font-size:11px}.key{font-size:9px;padding:5px 7px}}
+@media(max-width:410px){.brand{font-size:12px}.brand-mark{width:34px;height:34px}.top-note{max-width:150px}.hud-pill{min-width:auto}.intro p{font-size:12px}.game-caption{display:block}.game-caption span{display:block;margin-top:4px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✦</span><span>Пиксельная мастерская<small>ОРИГИНАЛЬНЫЙ БРАУЗЕРНЫЙ ПЛАТФОРМЕР</small></span></div>
+    <div class="top-note">Без установки · играй прямо в браузере</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">RETRO PLATFORMER · В ДУХЕ КЛАССИКИ</div>
+      <h1>Золотая долина</h1>
+      <p>Прыгай по платформам, собирай монеты, перепрыгивай вредных слизней и доберись до маяка. Графика и герой оригинальные.</p>
+    </section>
+    <section class="game-card" aria-label="Игра Пиксельное приключение">
+      <div class="game-head">
+        <div class="level-title">Уровень 1 <span>ЛУГА И ПЛАВАЮЩИЕ ОСТРОВА</span></div>
+        <div class="hud" aria-live="polite">
+          <div class="hud-pill">🟡 <b id="coinCount">0</b> монет</div>
+          <div class="hud-pill">❤️ <b id="lifeCount">3</b> жизни</div>
+          <div class="hud-pill">Рекорд <b id="bestCount">0</b></div>
+        </div>
+      </div>
+      <div class="game-frame" id="gameFrame">
+        <canvas id="game" width="960" height="540" aria-label="Платформер. Управление стрелками и пробелом"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-panel">
+            <div class="overlay-tag" id="overlayTag">МИНИ-ПРИКЛЮЧЕНИЕ</div>
+            <h2 id="overlayTitle">Золотая долина</h2>
+            <p id="overlayText">Собери побольше монет и доберись до маяка. Не бойся слизней — если прыгнуть на них сверху, они исчезнут.</p>
+            <div class="key-list"><span class="key">← → / A D — ходить</span><span class="key">ПРОБЕЛ / ↑ — прыгать</span></div>
+            <button class="primary" id="playButton" type="button">Начать игру</button>
+          </div>
+        </div>
+        <div class="touch-controls" aria-label="Сенсорное управление">
+          <div class="touch-group">
+            <button class="touch-btn" type="button" data-hold="ArrowLeft" aria-label="Влево">◀</button>
+            <button class="touch-btn" type="button" data-hold="ArrowRight" aria-label="Вправо">▶</button>
+          </div>
+          <button class="touch-btn jump" type="button" data-jump="1" aria-label="Прыжок">↑</button>
+        </div>
+      </div>
+      <div class="game-caption"><span>Управление: <strong>← →</strong> или <strong>A D</strong>, прыжок — <strong>Пробел / ↑ / W</strong></span><span>На телефоне используй экранные кнопки</span></div>
+    </section>
+    <section class="bottom-grid">
+      <article class="info-card"><h2>Как играть</h2><ul><li>Двигайся по платформам и собирай золотые монеты.</li><li>Прыгни на слизня сверху, чтобы убрать его с пути.</li><li>Не падай в пропасти и дойди до маяка в конце уровня.</li></ul></article>
+      <article class="info-card"><h2>Своя маленькая аркада</h2><p>Это лёгкий одностраничный прототип: все рисунки сделаны прямо в коде, без внешних спрайтов и музыки.</p><div class="tag-row"><span>Клавиатура</span><span>Телефон</span><span>Без загрузки</span></div></article>
+    </section>
+  </main>
+  <footer class="footer">Оригинальный платформер · фанатское вдохновение классическими играми · без официальных материалов Nintendo</footer>
+</div>
+<script>
+(()=>{
+  'use strict';
+  const canvas=document.getElementById('game');
+  const ctx=canvas.getContext('2d');
+  const overlay=document.getElementById('overlay');
+  const playButton=document.getElementById('playButton');
+  const overlayTitle=document.getElementById('overlayTitle');
+  const overlayText=document.getElementById('overlayText');
+  const overlayTag=document.getElementById('overlayTag');
+  const coinCountEl=document.getElementById('coinCount');
+  const lifeCountEl=document.getElementById('lifeCount');
+  const bestCountEl=document.getElementById('bestCount');
+  const W=960,H=540,GROUND=466,LEVEL=4770,GRAVITY=.58;
+  const groundSegments=[[0,720],[790,1290],[1370,2070],[2150,2940],[3020,3780],[3860,LEVEL]];
+  const platforms=[
+    {x:190,y:382,w:128,h:22},{x:430,y:322,w:130,h:22},{x:610,y:386,w:95,h:22},
+    {x:860,y:398,w:130,h:22},{x:1080,y:337,w:125,h:22},{x:1235,y:280,w:110,h:22},
+    {x:1450,y:386,w:115,h:22},{x:1640,y:327,w:135,h:22},{x:1880,y:370,w:130,h:22},
+    {x:2210,y:386,w:110,h:22},{x:2390,y:330,w:120,h:22},{x:2580,y:275,w:120,h:22},{x:2795,y:365,w:120,h:22},
+    {x:3070,y:382,w:130,h:22},{x:3300,y:320,w:120,h:22},{x:3510,y:270,w:120,h:22},{x:3715,y:370,w:120,h:22},
+    {x:3950,y:382,w:130,h:22},{x:4170,y:325,w:125,h:22},{x:4390,y:280,w:120,h:22}
+  ];
+  const coinSpots=[
+    [230,345],[273,345],[450,282],[493,282],[630,345],
+    [890,357],[934,357],[1100,296],[1144,296],[1255,239],[1297,239],
+    [1480,345],[1524,345],[1664,286],[1708,286],[1904,329],[1948,329],
+    [2240,345],[2283,345],[2415,289],[2458,289],[2605,234],[2648,234],
+    [2820,324],[2864,324],[3105,341],[3149,341],[3326,279],[3370,279],
+    [3538,229],[3582,229],[3740,329],[3784,329],[3985,341],[4029,341],
+    [4197,284],[4240,284],[4418,239],[4461,239]
+  ];
+  const startX=54;
+  let state='ready', cameraX=0, lastTime=0, jumpQueued=false, score=0, lives=3, best=0;
+  try{best=Number(localStorage.getItem('goldenValleyBest')||0)||0}catch(e){best=0}
+  bestCountEl.textContent=best;
+  const keys=Object.create(null);
+  let player,coins,enemies,checkpoints;
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+  function resetWorld(){
+    player={x:startX,y:GROUND-48,w:30,h:42,vx:0,vy:0,grounded:false,face:1,invuln:0,checkpointX:startX};
+    coins=coinSpots.map(([x,y],i)=>({x,y,got:false,phase:i*.55}));
+    enemies=[
+      {x:520,y:GROUND-28,w:31,h:27,min:360,max:680,speed:1.05,dir:1,alive:true},
+      {x:1020,y:GROUND-28,w:31,h:27,min:900,max:1240,speed:1.25,dir:-1,alive:true},
+      {x:1760,y:GROUND-28,w:31,h:27,min:1430,max:2030,speed:1.35,dir:1,alive:true},
+      {x:2470,y:GROUND-28,w:31,h:27,min:2190,max:2900,speed:1.45,dir:-1,alive:true},
+      {x:3410,y:GROUND-28,w:31,h:27,min:3060,max:3740,speed:1.55,dir:1,alive:true},
+      {x:4270,y:GROUND-28,w:31,h:27,min:3900,max:4520,speed:1.65,dir:-1,alive:true}
+    ];
+    checkpoints=[2100,3860];
+    score=0;lives=3;cameraX=0;updateHud();
+  }
+  resetWorld();
+  function updateHud(){coinCountEl.textContent=score;lifeCountEl.textContent=lives;bestCountEl.textContent=best}
+  function setOverlay(mode){
+    state=mode;overlay.hidden=false;
+    if(mode==='ready'){
+      overlayTag.textContent='МИНИ-ПРИКЛЮЧЕНИЕ';overlayTitle.textContent='Золотая долина';overlayText.textContent='Собери побольше монет и доберись до маяка. Не бойся слизней — если прыгнуть на них сверху, они исчезнут.';playButton.textContent='Начать игру';
+    }else if(mode==='won'){
+      overlayTag.textContent='УРОВЕНЬ ПРОЙДЕН';overlayTitle.textContent='Маяк найден!';overlayText.textContent=`Ты собрал ${score} монет. Хочешь пройти долину ещё раз и побить рекорд?`;playButton.textContent='Играть ещё';
+    }else if(mode==='lost'){
+      overlayTag.textContent='ПОПРОБУЙ ЕЩЁ';overlayTitle.textContent='Путешествие окончено';overlayText.textContent=`Монет собрано: ${score}. Перезапусти уровень — теперь ты знаешь, где прячутся слизни.`;playButton.textContent='Начать заново';
+    }
+  }
+  function startGame(){resetWorld();state='playing';overlay.hidden=true;lastTime=performance.now()}
+  playButton.addEventListener('click',startGame);
+  function loseLife(){
+    if(player.invuln>0)return;
+    lives--;updateHud();
+    if(lives<=0){setOverlay('lost');return}
+    player.x=player.checkpointX;player.y=GROUND-70;player.vx=0;player.vy=-4;player.invuln=1000;cameraX=clamp(player.x-270,0,LEVEL-W);
+  }
+  function update(dt){
+    if(state!=='playing')return;
+    const wasX=player.x,wasY=player.y,oldBottom=player.y+player.h;
+    let dir=0;
+    if(keys.ArrowLeft||keys.KeyA)dir--;
+    if(keys.ArrowRight||keys.KeyD)dir++;
+    player.vx=dir*3.35;
+    if(dir)player.face=dir;
+    if(jumpQueued&&player.grounded){player.vy=-11.4;player.grounded=false}
+    jumpQueued=false;
+    player.x=clamp(player.x+player.vx*dt,0,LEVEL-player.w);
+    player.y+=player.vy*dt;
+    player.vy+=GRAVITY*dt;
+    player.grounded=false;
+    const solids=groundSegments.map(([x2,x3])=>({x:x2,y:GROUND,w:x3-x2,h:100})).concat(platforms);
+    for(const s of solids){
+      const horizontally=player.x+player.w>s.x&&player.x<s.x+s.w;
+      const crossed=oldBottom<=s.y+3&&player.y+player.h>=s.y&&player.vy>=0;
+      if(horizontally&&crossed){player.y=s.y-player.h;player.vy=0;player.grounded=true}
+    }
+    if(player.y>H+100){loseLife()}
+    if(player.invuln>0)player.invuln-=16.67*dt;
+    for(const e of enemies){
+      if(!e.alive)continue;
+      e.x+=e.dir*e.speed*dt;
+      if(e.x<e.min||e.x+e.w>e.max)e.dir*=-1;
+      if(overlap(player,e)){
+        const previousFeet=wasY+player.h;
+        if(player.vy>0&&previousFeet<=e.y+12){e.alive=false;player.y=e.y-player.h;player.vy=-8.5;score+=2;updateHud()}
+        else if(player.invuln<=0){player.x=wasX;loseLife();if(state!=='playing')return}
+      }
+    }
+    for(const c of coins){
+      if(c.got)continue;
+      const box={x:c.x-10,y:c.y-13,w:20,h:26};
+      if(overlap(player,box)){c.got=true;score++;if(score>best){best=score;try{localStorage.setItem('goldenValleyBest',String(best))}catch(e){}}updateHud()}
+    }
+    for(const cp of checkpoints){if(player.x>cp)player.checkpointX=cp}
+    if(player.x>LEVEL-115){setOverlay('won')}
+    cameraX=clamp(player.x-300,0,LEVEL-W);
+  }
+  function roundedRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+  function drawCloud(x,y,s){
+    ctx.fillStyle='rgba(245,255,249,.72)';
+    ctx.fillRect(x,y+10*s,52*s,15*s);ctx.fillRect(x+8*s,y+3*s,18*s,18*s);ctx.fillRect(x+22*s,y-2*s,21*s,23*s);ctx.fillRect(x+39*s,y+5*s,14*s,17*s);
+  }
+  function drawBackground(){
+    const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#74cfe0');sky.addColorStop(.68,'#c0e8cb');sky.addColorStop(1,'#f2edc7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff1a7';ctx.beginPath();ctx.arc(790,88,38,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,241,167,.18)';ctx.beginPath();ctx.arc(790,88,58,0,Math.PI*2);ctx.fill();
+    const cOffset=(cameraX*.24)%1180;
+    for(let i=-1;i<4;i++)drawCloud(i*360-cOffset+40,88+(i%2)*65,.8+(i%3)*.14);
+    ctx.fillStyle='#74bba1';
+    for(let i=-1;i<5;i++){let x=i*360-(cameraX*.15%360);ctx.beginPath();ctx.ellipse(x+100,468,230,126,0,Math.PI,Math.PI*2);ctx.fill()}
+    ctx.fillStyle='#4b9a82';
+    for(let i=-1;i<6;i++){let x=i*270-(cameraX*.22%270);ctx.beginPath();ctx.ellipse(x+120,488,180,94,0,Math.PI,Math.PI*2);ctx.fill()}
+  }
+  function drawGround(){
+    for(const [x,wEnd] of groundSegments){
+      const x1=x,x2=wEnd;
+      ctx.fillStyle='#54784f';ctx.fillRect(x1,GROUND,x2-x1,H-GROUND+80);
+      ctx.fillStyle='#79be66';ctx.fillRect(x1,GROUND,x2-x1,12);
+      ctx.fillStyle='#b4d977';ctx.fillRect(x1,GROUND,x2-x1,4);
+      for(let tx=x1+14;tx<x2;tx+=42){ctx.fillStyle=(Math.floor(tx/42)%2?'#678650':'#698853');ctx.fillRect(tx,GROUND+24,12,8);ctx.fillRect(tx+17,GROUND+48,8,7)}
+    }
+  }
+  function drawPlatform(p){
+    ctx.fillStyle='#79563c';ctx.fillRect(p.x,p.y,p.w,p.h);
+    ctx.fillStyle='#a8794f';ctx.fillRect(p.x,p.y+5,p.w,p.h-5);
+    ctx.fillStyle='#80c765';ctx.fillRect(p.x-2,p.y-5,p.w+4,8);
+    ctx.fillStyle='#b3dc76';ctx.fillRect(p.x-2,p.y-5,p.w+4,3);
+    for(let x=p.x+18;x<p.x+p.w-8;x+=32){ctx.fillStyle='rgba(67,68,48,.32)';ctx.fillRect(x,p.y+11,3,4)}
+  }
+  function drawCoin(c,t){
+    if(c.got)return;
+    const bob=Math.sin(t*.004+c.phase)*3;
+    ctx.fillStyle='rgba(73,54,24,.18)';ctx.fillRect(c.x-8,c.y+13+bob,16,3);
+    ctx.fillStyle='#dfa82f';ctx.beginPath();ctx.ellipse(c.x,c.y+bob,8,12,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#ffe77a';ctx.fillRect(c.x-3,c.y-8+bob,4,15);
+    ctx.fillStyle='#fff4b7';ctx.fillRect(c.x-3,c.y-8+bob,2,5);
+  }
+  function drawEnemy(e){
+    if(!e.alive)return;
+    const bob=Math.sin(performance.now()*.008+e.x)*2;
+    ctx.fillStyle='rgba(26,59,45,.2)';ctx.fillRect(e.x+3,e.y+e.h-1,e.w-2,4);
+    ctx.fillStyle='#39805c';ctx.fillRect(e.x+2,e.y+10+bob,e.w-4,e.h-9);
+    ctx.fillStyle='#60b676';ctx.fillRect(e.x+6,e.y+5+bob,e.w-12,9);
+    ctx.fillStyle='#f4f0d8';ctx.fillRect(e.x+8,e.y+13+bob,6,8);ctx.fillRect(e.x+19,e.y+13+bob,6,8);
+    ctx.fillStyle='#172b39';ctx.fillRect(e.x+11+(e.dir>0?1:0),e.y+16+bob,3,4);ctx.fillRect(e.x+20+(e.dir>0?1:0),e.y+16+bob,3,4);
+    ctx.fillStyle='#223d3a';ctx.fillRect(e.x+5,e.y+e.h-2,e.w-10,4);
+  }
+  function drawPlayer(){
+    if(player.invuln>0&&Math.floor(performance.now()/90)%2===0)return;
+    const x=Math.round(player.x),y=Math.round(player.y),fx=player.face;
+    ctx.fillStyle='rgba(31,53,55,.23)';ctx.fillRect(x+3,y+player.h-2,player.w+5,5);
+    // Original little valley explorer: teal cap, amber scarf, green jacket and brown boots.
+    ctx.fillStyle='#254a43';ctx.fillRect(x+4,y+11,23,22);
+    ctx.fillStyle='#4fa878';ctx.fillRect(x+7,y+14,18,18);
+    ctx.fillStyle='#f1bd62';ctx.fillRect(x+5,y+21,24,5);ctx.fillRect(x+22,y+24,6,7);
+    ctx.fillStyle='#e8bf91';ctx.fillRect(x+6,y+3,20,15);ctx.fillRect(x+4,y+9,4,7);
+    ctx.fillStyle='#1e5254';ctx.fillRect(x+4,y+1,24,7);ctx.fillRect(x+2,y+6,21,4);
+    ctx.fillStyle='#f5f0dc';ctx.fillRect(x+(fx>0?18:8),y+8,5,5);
+    ctx.fillStyle='#20333d';ctx.fillRect(x+(fx>0?21:9),y+9,2,3);
+    ctx.fillStyle='#604c3b';ctx.fillRect(x+4,y+32,10,7);ctx.fillRect(x+18,y+32,10,7);
+    ctx.fillStyle='#324044';ctx.fillRect(x+2,y+38,13,4);ctx.fillRect(x+17,y+38,13,4);
+  }
+  function drawGoal(){
+    const x=LEVEL-82;
+    ctx.fillStyle='#e7f0d7';ctx.fillRect(x,GROUND-152,7,152);
+    ctx.fillStyle='#d8e7c2';ctx.fillRect(x+7,GROUND-150,3,148);
+    ctx.fillStyle='#ffd36f';ctx.fillRect(x-6,GROUND-156,19,10);
+    ctx.fillStyle='#f2735c';ctx.beginPath();ctx.moveTo(x+8,GROUND-142);ctx.lineTo(x+57,GROUND-127);ctx.lineTo(x+8,GROUND-112);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#fff3c0';ctx.fillRect(x+16,GROUND-136,12,4);
+    ctx.fillStyle='#6e5239';ctx.fillRect(x-13,GROUND-8,34,8);
+  }
+  function drawCheckpoint(x,active){
+    ctx.fillStyle='#6d533d';ctx.fillRect(x,GROUND-74,4,74);
+    ctx.fillStyle=active?'#ffd36f':'#e7f0d7';ctx.beginPath();ctx.moveTo(x+4,GROUND-72);ctx.lineTo(x+34,GROUND-62);ctx.lineTo(x+4,GROUND-52);ctx.closePath();ctx.fill();
+  }
+  function render(t){
+    ctx.clearRect(0,0,W,H);ctx.save();ctx.imageSmoothingEnabled=false;drawBackground();ctx.translate(-cameraX,0);
+    drawGround();for(const p of platforms)drawPlatform(p);
+    for(const cp of checkpoints)drawCheckpoint(cp,player.checkpointX>=cp);
+    drawGoal();for(const c of coins)drawCoin(c,t);for(const e of enemies)drawEnemy(e);drawPlayer();
+    ctx.restore();
+    // Level markers stay fixed on screen.
+    ctx.fillStyle='rgba(18,39,53,.58)';ctx.fillRect(16,16,185,34);ctx.fillStyle='#f8f1db';ctx.font='800 12px system-ui';ctx.fillText('ЗОЛОТАЯ ДОЛИНА',28,38);
+    if(state==='playing'){
+      const progress=Math.min(1,player.x/(LEVEL-115));ctx.fillStyle='rgba(12,30,42,.55)';ctx.fillRect(W-193,22,174,10);ctx.fillStyle='#ffd36f';ctx.fillRect(W-193,22,174*progress,10);ctx.fillStyle='#f4f0df';ctx.font='700 10px system-ui';ctx.fillText('ДО МАЯКА',W-193,17);
+    }
+  }
+  function frame(now){
+    const dt=lastTime?Math.min(2.2,(now-lastTime)/16.6667):1;lastTime=now;update(dt);render(now);requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  const jumpCodes=new Set(['Space','ArrowUp','KeyW']);
+  window.addEventListener('keydown',e=>{
+    if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();
+    if(e.code==='KeyR'&&(state==='won'||state==='lost'))startGame();
+    if(state==='ready'&&['ArrowLeft','ArrowRight','KeyA','KeyD','Space','ArrowUp','KeyW'].includes(e.code))startGame();
+    if(jumpCodes.has(e.code)&&!keys[e.code])jumpQueued=true;
+    keys[e.code]=true;
+  },{passive:false});
+  window.addEventListener('keyup',e=>{keys[e.code]=false});
+  window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+  document.querySelectorAll('[data-hold]').forEach(btn=>{
+    const code=btn.dataset.hold;
+    const down=e=>{e.preventDefault();if(state==='ready')startGame();keys[code]=true;try{btn.setPointerCapture(e.pointerId)}catch(err){}};
+    const up=e=>{e.preventDefault();keys[code]=false};
+    btn.addEventListener('pointerdown',down);btn.addEventListener('pointerup',up);btn.addEventListener('pointercancel',up);btn.addEventListener('lostpointercapture',()=>keys[code]=false);
+  });
+  document.querySelectorAll('[data-jump]').forEach(btn=>{
+    const down=e=>{e.preventDefault();if(state==='ready')startGame();jumpQueued=true;};
+    btn.addEventListener('pointerdown',down);btn.addEventListener('contextmenu',e=>e.preventDefault());
+  });
+  window.addEventListener('resize',()=>{ctx.imageSmoothingEnabled=false});
+})();
+</script>
+</body>
+</html>
