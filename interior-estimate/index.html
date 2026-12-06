@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta id="themeColorMeta" name="theme-color" content="#f7f7f3">
+<meta name="description" content="Локальный помощник для проектов интерьера и предварительных смет.">
+<script>
+try {
+  const preferredTheme = localStorage.getItem('komnata-theme');
+  if (preferredTheme === 'dark' || preferredTheme === 'light') {
+    document.documentElement.dataset.theme = preferredTheme;
+    if (preferredTheme === 'dark') document.getElementById('themeColorMeta').content = '#111813';
+  }
+} catch (_) {}
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<title>Комната — проекты и сметы</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <button class="brand" data-page="projects" aria-label="К списку проектов">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15.3 16 6l11 9.3v10.2a1.5 1.5 0 0 1-1.5 1.5h-7v-8h-5v8h-7A1.5 1.5 0 0 1 5 25.5z"/><path d="M11 13h10"/></svg></span>
+      <span class="brand-copy"><b>КОМНАТА</b><small>проект · смета · интерьер</small></span>
+    </button>
+    <div class="top-actions"><span class="local-indicator"><i></i> только на устройстве</span><button id="themeToggle" class="theme-toggle" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span></button><button id="installBtn" class="install-btn hidden" type="button">Установить</button></div>
+  </header>
+  <main id="main" class="main" aria-live="polite"></main>
+  <nav class="bottom-nav" aria-label="Основная навигация">
+    <button class="nav-btn active" data-page="projects"><span class="nav-icon">⌂</span><span>Проекты</span></button>
+    <button class="nav-btn" data-page="room"><span class="nav-icon">⌗</span><span>Комната</span></button>
+    <button class="nav-btn" data-page="estimate"><span class="nav-icon">₽</span><span>Смета</span></button>
+    <button class="nav-btn" data-page="send"><span class="nav-icon">↗</span><span>Передать</span></button>
+    <button class="nav-btn" data-page="more"><span class="nav-icon">•••</span><span>Ещё</span></button>
+  </nav>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<input id="importFile" type="file" accept="application/json,.json" class="hidden" aria-hidden="true">
+<script src="./app.js" defer></script>
+</body>
+</html>
